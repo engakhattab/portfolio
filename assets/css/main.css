@@ -4383,3 +4383,45 @@ h3 {
     padding-inline: 0;
   }
 }
+
+/* ---------- Project screen that follows the mouse ---------- */
+.shot {
+  position: fixed;
+  z-index: 95;
+  top: 0;
+  left: 0;
+  width: min(500px, 42vw, 78vh);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg-2);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s, visibility .2s;
+}
+
+.shot.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+}
+
+.shot p {
+  margin: 0;
+  padding: 7px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+@media print {
+  .shot {
+    display: none;
+  }
+}

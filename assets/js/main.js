@@ -421,6 +421,82 @@
     }, { passive: true });
   }
 
+  /* ---------- Project screen that follows the mouse (mouse only, never blocks clicks) ---------- */
+  if (finePointer) {
+    var shot = document.createElement('div');
+    shot.className = 'shot';
+    shot.setAttribute('aria-hidden', 'true');
+    shot.innerHTML = '<img alt="" width="1200" height="750"><p></p>';
+    document.body.appendChild(shot);
+
+    var shotNav = $('#nav');
+    var shotImg = $('img', shot);
+    var shotText = $('p', shot);
+    var shotCard = null, shotRaf = null, shotsReady = false;
+    var sx = 0, sy = 0, sxTo = 0, syTo = 0;
+    var shotSrc = function (card) { return './assets/imgs/previews/' + card.getAttribute('data-shot') + '.webp'; };
+
+    var placeShot = function (cx, cy) {
+      var w = shot.offsetWidth, h = shot.offsetHeight, gap = 24, edge = 12;
+      var top = shotNav.offsetHeight + edge;
+      var x = cx - w / 2;
+      var y = cy - h - gap;
+      if (y < top) y = cy + gap;
+      if (y + h > window.innerHeight - edge) {
+        // no room above or below: sit beside the mouse instead
+        y = Math.max(top, window.innerHeight - edge - h);
+        x = cx > window.innerWidth / 2 ? cx - w - gap : cx + gap;
+      }
+      sxTo = Math.max(edge, Math.min(x, root.clientWidth - w - edge));
+      syTo = y;
+    };
+    var moveShot = function () {
+      var k = reduceMotion ? 1 : 0.2;
+      sx += (sxTo - sx) * k;
+      sy += (syTo - sy) * k;
+      shot.style.transform = 'translate3d(' + sx + 'px,' + sy + 'px,0)';
+      shotRaf = (Math.abs(sxTo - sx) > 0.5 || Math.abs(syTo - sy) > 0.5) ? requestAnimationFrame(moveShot) : null;
+    };
+    var hideShot = function () {
+      shotCard = null;
+      shot.classList.remove('show');
+    };
+    var showShot = function (card) {
+      var ar = arUi();
+      var kind = card.getAttribute('data-shot-kind');
+      shotCard = card;
+      shotText.textContent = kind === 'api' ? (ar ? ar.shotApi : 'Concept screen, the project itself is an API')
+        : (ar ? ar.shotSample : 'Illustrative screen with sample data');
+      shotImg.src = shotSrc(card);
+      shotImg.decode().then(function () {
+        if (shotCard !== card) return;
+        if (!shot.classList.contains('show')) { sx = sxTo; sy = syTo + (reduceMotion ? 0 : 16); }
+        shot.classList.add('show');
+        if (!shotRaf) shotRaf = requestAnimationFrame(moveShot);
+      }, function () { });
+    };
+
+    $$('.project[data-shot]').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        // keep the GitHub and live-site links in clear view
+        if (e.target.closest('.proj-links a:not(.proj-more)')) { hideShot(); return; }
+        placeShot(e.clientX, e.clientY);
+        if (shotCard !== card) showShot(card);
+        else if (!shotRaf && shot.classList.contains('show')) shotRaf = requestAnimationFrame(moveShot);
+      });
+      card.addEventListener('pointerleave', hideShot);
+    });
+    window.addEventListener('scroll', hideShot, { passive: true });
+
+    // fetch the other screens once the visitor reaches the first card
+    projectList.addEventListener('pointerenter', function () {
+      if (shotsReady) return;
+      shotsReady = true;
+      $$('.project[data-shot]').forEach(function (card) { new Image().src = shotSrc(card); });
+    });
+  }
+
   /* ---------- Scroll: nav state, progress bar, timeline, active link ---------- */
   var nav = $('#nav');
   var progress = $('.scroll-progress');

@@ -19,6 +19,8 @@ window.I18N_AR = {
   ui: {
     copied: 'تم نسخ البريد الإلكتروني ✓',
     copiedBtn: 'تم النسخ!',
+    shotSample: 'شاشة توضيحية ببيانات تجريبية',
+    shotApi: 'شاشة تخيلية، المشروع نفسه API',
     copy: 'نسخ',
     langBtnLabel: 'View the site in English',
     openMenu: 'فتح القائمة',
@@ -172,7 +174,7 @@ window.I18N_AR = {
     'infra': 'بنية',
     'illustrative': 'توضيحي',
     'Trace a request': 'تتبّع طلباً',
-    'Previews are illustrations, not screenshots.': 'المعاينات رسوم توضيحية وليست لقطات شاشة.',
+    'Previews are illustrations with sample data.': 'المعاينات رسوم توضيحية ببيانات تجريبية.',
     'Placed': 'تم الطلب',
     'Accepted': 'تم القبول',
     'On the way': 'في الطريق',

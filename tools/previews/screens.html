@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project preview screens</title>
+<!-- Each .s is one 800x500 screen. `node tools/previews/render.mjs` turns them into assets/imgs/previews/*.webp. Sample data only. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600&family=Readex+Pro:wght@400;500;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font:14px/1.4 Inter,sans-serif}
+.s{position:relative;width:800px;height:500px;overflow:hidden;margin-bottom:20px;background:#fff;color:#1c1f2b}
+.row{display:flex;align-items:center}.sp{margin-left:auto}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600}
+.good{background:#e1f3e8;color:#17633b}.warn{background:#fdf0d2;color:#7d5200}.bad{background:#fde5e4;color:#a42822}.info{background:#e8e9fd;color:#3d40b0}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:11px;font-weight:700;background:#e8e9fd;color:#3d40b0;margin-right:9px;flex:none}
+.side{position:absolute;inset:0 auto 0 0;width:168px;padding:18px 12px}
+.side h5{display:flex;align-items:center;gap:9px;font-size:15px;margin:0 6px 20px}
+.side p{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:500;margin-bottom:3px}
+.side p i{width:16px;text-align:center}
+.main{position:absolute;inset:0 0 0 168px;padding:18px 20px}
+.box{background:#fff;border:1px solid #e4e6ef;border-radius:12px}
+h4{font-size:14px;font-weight:600}
+
+/* food */
+#food-delivery{background:#f6efe4;color:#2a1b14;font-family:'Readex Pro'}
+#food-delivery header{height:58px;padding:0 28px;border-bottom:1px solid #ddd0bd}
+#food-delivery .logo,#food-delivery h2{font-family:Fraunces;font-weight:600}
+.btn{background:#8e1b3a;color:#fff;border-radius:30px;text-align:center;font-weight:500}
+.hero{height:104px;margin:16px 28px 14px;border-radius:14px;padding:20px 22px;color:#fff;background:linear-gradient(90deg,#2a1b14f2 25%,#2a1b1433),url(src/cairo-grill.webp) center 62%/cover}
+.menu{display:grid;grid-template-columns:repeat(3,154px);gap:12px;margin-left:28px}
+.dish{background:#fff;border:1px solid #ddd0bd;border-radius:12px;overflow:hidden}
+.dish img{width:100%;height:128px;object-fit:cover;display:block}
+.dish div{padding:10px 12px 12px}.dish b{display:block;font-weight:600;font-size:14px}.dish .btn{padding:7px;font-size:13px;margin-top:10px}
+.dish small,.mut{color:#6e5f54;font-size:12px}
+.cart{position:absolute;right:28px;top:192px;width:232px;height:259px;background:#fff;border:1px solid #ddd0bd;border-radius:12px;padding:14px 16px}
+.cart .row{font-size:13px;padding:7px 0}.cart hr{border:0;border-top:1px solid #ddd0bd;margin:6px 0}
+
+/* hr */
+#hr-system{background:#f4f5fb}
+#hr-system .side{background:#222544;color:#c3c6e4}#hr-system .side .on{background:#5158ff;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 10px}
+.kpi{padding:11px 13px}.kpi small{color:#5d6178;font-size:12px}.kpi b{display:block;font-size:23px;line-height:1.25}.kpi em{font-style:normal;font-size:11.5px;color:#5d6178}
+.two{display:grid;grid-template-columns:1.12fr 1fr;gap:10px}
+.two>.box{padding:13px 15px}
+.req{display:flex;align-items:center;padding:13px 0;font-size:13px;border-top:1px solid #edeef5}.req small{display:block;color:#5d6178;font-size:11.5px}
+.bars{display:flex;gap:16px;align-items:flex-end;height:150px;border-bottom:1px solid #d4d7e4;margin-top:8px;padding:0 6px}
+.bars span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11.5px;color:#3d4156}
+.bars i{width:22px;border-radius:4px 4px 0 0;background:#5158ff;margin-top:3px}
+.days{display:flex;gap:16px;padding:5px 6px 0;font-size:11.5px;color:#5d6178}.days span{flex:1;text-align:center}
+
+/* care */
+#care-for-you{background:#f3f8f7}
+#care-for-you .side{background:#fff;border-right:1px solid #dbe7e4;width:184px;color:#42524f}#care-for-you .side .on{background:#dff3ee;color:#0b5f52}
+#care-for-you .main{left:184px;padding:0;display:flex;flex-direction:column}
+.chat{flex:1;padding:18px 24px}
+.me{width:max-content;margin-left:auto;background:#0f766e;color:#fff;padding:10px 15px;border-radius:16px 16px 4px 16px;font-size:14.5px}
+.bot{margin:14px 0 0;background:#fff;border:1px solid #dbe7e4;border-radius:4px 16px 16px 16px;padding:14px 17px;font-size:14.5px;line-height:1.6}
+.bot sup{background:#dff3ee;color:#0b5f52;border-radius:5px;padding:1px 5px;font-size:11px;font-weight:700;margin-left:3px}
+.src{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.src div{border:1px solid #dbe7e4;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.4}.src small{color:#566b67;display:block}
+.ask{margin:0 24px 18px;background:#fff;border:1px solid #c3d6d2;border-radius:26px;padding:8px 8px 8px 18px;color:#566b67}
+.ask i{width:34px;height:34px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center}
+
+/* ip */
+#ip-blocker{background:#0f141d;color:#e3e8f1}
+#ip-blocker .box{background:#171e2a;border-color:#2a3444}
+#ip-blocker header{height:54px;padding:0 24px;border-bottom:1px solid #2a3444}
+#ip-blocker small,#ip-blocker th{color:#9aa7ba;font-weight:500}
+#ip-blocker .good{background:#123524;color:#6fe0a0}#ip-blocker .bad{background:#431d20;color:#ff9d98}#ip-blocker .warn{background:#3e3011;color:#f9cf6b}
+.mono{font-family:'JetBrains Mono'}
+#ip-blocker td,#ip-blocker th{padding:8px 0;font-size:13px;border-bottom:1px solid #232d3c}#ip-blocker tr:last-child td{border:0}
+.cc{display:inline-block;width:30px;padding:2px 0;margin-right:9px;text-align:center;border-radius:5px;background:#263245;font:500 12px 'JetBrains Mono'}
+
+/* lms */
+#lms{font-family:Poppins,Inter;background:#f6f8f7;font-weight:500}
+#lms header{height:56px;padding:0 28px;background:#fff;gap:24px;font-size:13.5px;border-bottom:1px solid #e5ebe8}
+#lms .g{background:#26734b;color:#fff;border-radius:30px;padding:7px 18px;font-size:13px}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:0 28px}
+.course{overflow:hidden}.course .art{height:104px;display:grid;place-items:center;font-size:40px;color:#fff}
+.course>div:last-child{padding:13px 15px 15px}.course b{font-weight:600;font-size:15px}.course small{color:#5b6963;font-size:12px}
+
+/* sales */
+#sales-api{background:#f3f7f8}
+#sales-api .side{background:#0c2f3a;color:#b7d0d7}#sales-api .side .on{background:#0e7490;color:#fff}
+.hb{display:grid;grid-template-columns:84px 1fr 42px;gap:9px;align-items:center;font-size:12.5px;padding:10px 0}.hb i{height:14px;border-radius:0 4px 4px 0;background:#0e7490}
+
+/* busmora */
+#busmora{background:#0e0f1a;font-family:'IBM Plex Sans Arabic',Inter;direction:rtl}
+#busmora .side{inset:0 0 0 auto;width:140px;padding:16px 10px;color:#c9cbe0}
+#busmora .side p{font-size:12px;gap:9px;padding:9px;margin-bottom:5px}#busmora .side .on{background:#6236ff;color:#fff}
+#busmora .side .card{position:absolute;bottom:14px;left:10px;right:10px;border:1px solid #2b2d42;border-radius:10px;padding:9px 10px;font-size:11.5px;line-height:1.5}
+.work{position:absolute;inset:7px 140px 7px 7px;background:#eceefe;border-radius:12px;overflow:hidden}
+.work header{height:42px;padding:0 16px;background:#fff;border-bottom:1px solid #dcdffa;font-size:12.5px;gap:8px}
+.lang{direction:ltr;border:1px solid #dcdffa;border-radius:20px;padding:2px;font-size:11px}.lang b{background:#6236ff;color:#fff;border-radius:20px;padding:2px 9px}.lang span{padding:0 8px}
+.pane{position:absolute;top:52px;bottom:10px;background:#fff;border:1px solid #d5d9fa;border-radius:12px;overflow:hidden}
+.pane h4{height:36px;padding:0 13px;border-bottom:1px solid #e6e8fb;font-size:12.5px;gap:8px}.pane h4 i{color:#6236ff}
+.talk{padding:11px 12px;font-size:12.5px;line-height:1.65}
+.talk .u{background:#6236ff;color:#fff;border-radius:12px 12px 12px 3px;padding:8px 12px;margin-right:34px}
+.talk .r{margin-top:9px;background:#eef0ff;border:1px solid #bfb2ff;border-radius:12px;padding:9px 12px}
+.talk ul{padding-right:16px;margin:3px 0 8px}
+.file{background:#fff;border-radius:9px;padding:7px 9px;gap:9px;line-height:1.35}.file>i{width:28px;height:28px;border-radius:7px;background:#e6e0ff;color:#6236ff;display:grid;place-items:center}
+.say{position:absolute;left:10px;right:10px;bottom:10px;gap:8px;font-size:12px;color:#62657c}.say span{flex:1;border:1px solid #c4c7dc;border-radius:9px;padding:7px 11px}.say i{width:34px;height:34px;border-radius:50%;background:#6236ff;color:#fff;display:grid;place-items:center}
+.flow{position:absolute;inset:36px 0 0;background:#f8f9fd;direction:ltr;font-family:Inter}
+.flow svg{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;width:104px;height:46px;background:#fff;border:1.5px solid #86dfc0;border-radius:9px;padding:6px 8px;font-size:11.5px;font-weight:700;line-height:1.35;display:flex;gap:7px;align-items:center}
+.nd>i{color:#6236ff;font-size:13px;width:15px;text-align:center}.nd small{display:block;color:#08754f;font:600 10px 'IBM Plex Sans Arabic'}
+.tl{position:absolute;background:#fff6e3;border:1px solid #f5dda6;color:#8a4b06;border-radius:6px;padding:2px 6px;font-size:9.2px;font-weight:500;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<section class="s" id="food-delivery">
+  <header class="row"><b class="logo" style="font-size:21px">Food Delivery</b><span style="margin:0 auto;font-weight:500">Restaurants</span><span style="margin-right:16px">My orders</span><span class="btn" style="padding:8px 16px;font-size:13px"><i class="fa-solid fa-cart-shopping"></i>&nbsp; 3</span></header>
+  <div class="hero"><h2 style="font-size:25px">Cairo Grill</h2><span style="font-size:13.5px">Charcoal grilled meals and sides</span></div>
+  <div class="menu">
+    <div class="dish"><img src="src/mixed-grill-plate.webp"><div><b>Mixed grill</b><small>Kofta, shish, fries</small><br><b style="margin-top:6px">EGP 185</b><p class="btn">Add to cart</p></div></div>
+    <div class="dish"><img src="src/chicken-shawarma.webp"><div><b>Shawarma</b><small>Chicken wrap, salad</small><br><b style="margin-top:6px">EGP 95</b><p class="btn">Add to cart</p></div></div>
+    <div class="dish"><img src="src/baked-penne.webp"><div><b>Baked penne</b><small>Tomato and cheese</small><br><b style="margin-top:6px">EGP 120</b><p class="btn">Add to cart</p></div></div>
+  </div>
+  <aside class="cart"><h2 style="font-size:18px;margin-bottom:6px">Your cart</h2>
+    <div class="row"><span>1 × Mixed grill</span><b class="sp">185</b></div><div class="row"><span>2 × Shawarma</span><b class="sp">190</b></div><hr>
+    <div class="row mut"><span>Delivery fee</span><span class="sp">25</span></div><div class="row" style="font-size:15px"><b>Total</b><b class="sp">EGP 400</b></div>
+    <p class="btn" style="padding:11px;margin-top:12px">Go to checkout</p></aside>
+</section>
+
+<section class="s" id="hr-system">
+  <aside class="side"><h5 style="color:#fff"><i class="fa-solid fa-people-group"></i>HR Portal</h5>
+    <p class="on"><i class="fa-solid fa-table-columns"></i>Dashboard</p><p><i class="fa-solid fa-user-group"></i>Employees</p><p><i class="fa-solid fa-sitemap"></i>Departments</p><p><i class="fa-solid fa-umbrella-beach"></i>Leave</p><p><i class="fa-solid fa-bus"></i>Transport</p><p><i class="fa-solid fa-clock"></i>Attendance</p><p><i class="fa-solid fa-wallet"></i>Compensation</p><p><i class="fa-solid fa-clipboard-list"></i>Audit log</p></aside>
+  <div class="main">
+    <div class="row"><div><b style="font-size:19px">Good morning, Mona</b><br><span style="color:#5d6178;font-size:13px">Here is your company today</span></div><span class="pill info sp">HR</span><span class="av" style="margin:0 0 0 10px;width:32px;height:32px">MS</span></div>
+    <div class="kpis"><div class="box kpi"><small>Employees</small><b>120</b><em>8 departments</em></div><div class="box kpi"><small>Present today</small><b>108</b><em>90% of staff</em></div><div class="box kpi"><small>On leave</small><b>7</b><em>3 back tomorrow</em></div><div class="box kpi"><small>To review</small><b>5</b><em>Leave requests</em></div></div>
+    <div class="two">
+      <div class="box"><h4 style="margin-bottom:7px">Leave requests</h4>
+        <div class="req"><span class="av">AH</span><span>Ahmed Hassan<small>Annual · 5 days</small></span><span class="pill warn sp">Pending</span></div>
+        <div class="req"><span class="av">SA</span><span>Sara Adel<small>Sick · 2 days</small></span><span class="pill good sp">Approved</span></div>
+        <div class="req"><span class="av">OK</span><span>Omar Khaled<small>Annual · 3 days</small></span><span class="pill warn sp">Pending</span></div>
+        <div class="req"><span class="av">NY</span><span>Nour Yasser<small>Annual · 14 days</small></span><span class="pill bad sp">Rejected</span></div>
+      </div>
+      <div class="box"><h4>Attendance this week</h4>
+        <div class="bars"><span>112<i style="height:112px"></i></span><span>109<i style="height:109px"></i></span><span>114<i style="height:114px"></i></span><span>105<i style="height:105px"></i></span><span>108<i style="height:108px"></i></span></div>
+        <div class="days"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span></div>
+        <div class="req" style="margin-top:12px"><i class="fa-solid fa-bus" style="color:#5158ff;margin-right:11px"></i><span>Transport requests</span><b class="sp">4 new</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="care-for-you">
+  <aside class="side"><h5 style="color:#0b5f52"><i class="fa-solid fa-heart-pulse"></i>Care for You</h5>
+    <p style="background:#0f766e;color:#fff;margin-bottom:16px"><i class="fa-solid fa-plus"></i>New chat</p><small style="margin:0 10px 6px;display:block;color:#566b67">Recent</small>
+    <p class="on">Washing hands</p><p>Sleep and screens</p><p dir="rtl" style="font-family:'Readex Pro'">شرب المياه يوميًا</p><p>Reading a label</p></aside>
+  <div class="main"><div class="chat">
+    <p class="me">How long should I wash my hands?</p>
+    <div class="bot"><div class="row" style="margin-bottom:6px"><b><i class="fa-solid fa-heart-pulse" style="color:#0f766e"></i>&nbsp; Care for You</b><span class="pill good sp"><i class="fa-solid fa-shield-heart"></i>High confidence</span></div>
+      Wash your hands with soap for 40 to 60 seconds.<sup>1</sup> Use clean running water,<sup>2</sup> then dry them with a clean towel.<sup>3</sup>
+      <div class="src"><div><b>[1] Hand hygiene guide</b><small>“soap for 40 to 60 seconds”</small></div><div><b>[2] Clean water basics</b><small>“clean running water”</small></div><div><b>[3] Drying hands</b><small>“with a clean towel”</small></div></div>
+    </div>
+    <p class="me" dir="rtl" style="margin-top:14px;font-family:'Readex Pro'">طب والمعقم يكفي؟</p>
+    <p style="margin-top:14px;color:#566b67;font-size:13px"><i class="fa-solid fa-magnifying-glass"></i>&nbsp; Searching the sources…</p>
+  </div><div class="ask row">Ask a health question in Arabic or English<i class="fa-solid fa-arrow-up sp"></i></div></div>
+</section>
+
+<section class="s" id="ip-blocker">
+  <header class="row"><b style="font-size:16px"><i class="fa-solid fa-earth-africa" style="color:#ff9d98"></i>&nbsp; IP Blocker</b><span class="sp mono" style="font-size:12.5px;color:#9aa7ba">GET /api/ip/check-block</span></header>
+  <div style="padding:16px 24px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="box" style="padding:14px 16px"><small>Your IP address</small><div class="row" style="margin-top:8px;gap:8px"><span class="mono" style="flex:1;border:1px solid #3a475b;border-radius:8px;padding:8px 12px">203.0.113.24</span><span style="background:#e5484d;color:#fff;border-radius:8px;padding:8px 16px;font-weight:600">Check again</span></div></div>
+    <div class="box row" style="padding:14px 16px;border-color:#7c3034"><i class="fa-solid fa-ban" style="font-size:32px;color:#ff9d98;margin-right:15px"></i><div><b style="font-size:17px">Blocked</b><br><small>Country is on the temporary list</small></div><span class="cc sp" style="margin-right:0;width:38px;font-size:15px">BR</span></div>
+    <div class="box" style="padding:13px 16px;height:310px"><h4 style="margin-bottom:5px">Blocked countries</h4><table><tr><td><span class="cc">AR</span>Argentina<td><span class="pill bad">Permanent</span></tr><tr><td><span class="cc">BR</span>Brazil<td><span class="pill warn">42 min left</span></tr><tr><td><span class="cc">CA</span>Canada<td><span class="pill bad">Permanent</span></tr><tr><td><span class="cc">JP</span>Japan<td><span class="pill warn">2 h left</span></tr><tr><td><span class="cc">NZ</span>New Zealand<td><span class="pill bad">Permanent</span></tr></table><p style="margin-top:8px;font-size:12.5px;color:#9aa7ba"><i class="fa-solid fa-broom"></i>&nbsp; Expired blocks are removed on their own</p></div>
+    <div class="box" style="padding:13px 16px;height:310px"><h4 style="margin-bottom:5px">Recent attempts</h4><table class="mono"><tr><th>Time<th>IP address<th>Result</tr><tr><td>14:32<td>203.0.113.24<td><span class="pill bad">Blocked</span></tr><tr><td>14:31<td>198.51.100.7<td><span class="pill good">Allowed</span></tr><tr><td>14:29<td>192.0.2.146<td><span class="pill bad">Blocked</span></tr><tr><td>14:27<td>198.51.100.52<td><span class="pill good">Allowed</span></tr><tr><td>14:26<td>203.0.113.90<td><span class="pill bad">Blocked</span></tr></table></div>
+  </div>
+</section>
+
+<section class="s" id="lms">
+  <header class="row"><b style="font-size:19px;margin-right:auto;font-weight:600"><i class="fa-solid fa-graduation-cap" style="color:#26734b"></i>&nbsp; Learn</b><span>Home</span><span>Courses</span><span>Trainers</span><span style="color:#26734b">My Courses</span><span class="av" style="margin:0;background:#dff0e7;color:#26734b">YA</span></header>
+  <div class="row" style="padding:20px 28px 15px"><div><b style="font-size:21px;font-weight:600">My courses</b><br><span style="color:#5b6963;font-size:13px">You are enrolled in 3 courses</span></div><span class="g sp">Browse courses</span></div>
+  <div class="courses">
+    <div class="box course"><div class="art" style="background:#4c3fa8"><i class="fa-solid fa-code"></i></div><div><small>.NET track</small><br><b>C# foundations</b><br><small>Trainer: Hany Samir</small><p style="color:#26734b;font-size:13px;margin-top:12px">View details &nbsp;<i class="fa-solid fa-arrow-right"></i></p></div></div>
+    <div class="box course"><div class="art" style="background:#0f6b86"><i class="fa-solid fa-database"></i></div><div><small>Data track</small><br><b>SQL Server basics</b><br><small>Trainer: Dina Fathy</small><p style="color:#26734b;font-size:13px;margin-top:12px">View details &nbsp;<i class="fa-solid fa-arrow-right"></i></p></div></div>
+    <div class="box course"><div class="art" style="background:#b3402a"><i class="fa-brands fa-html5"></i></div><div><small>Web track</small><br><b>HTML and CSS</b><br><small>Trainer: Karim Adel</small><p style="color:#26734b;font-size:13px;margin-top:12px">View details &nbsp;<i class="fa-solid fa-arrow-right"></i></p></div></div>
+  </div>
+  <div style="padding:18px 28px"><b style="font-weight:600">Learning tracks</b><div class="row" style="gap:12px;margin-top:10px"><span class="box row" style="flex:1;padding:13px 15px;gap:11px"><i class="fa-solid fa-code" style="color:#4c3fa8"></i>.NET</span><span class="box row" style="flex:1;padding:13px 15px;gap:11px"><i class="fa-solid fa-database" style="color:#0f6b86"></i>Data</span><span class="box row" style="flex:1;padding:13px 15px;gap:11px"><i class="fa-solid fa-globe" style="color:#b3402a"></i>Web</span><span class="box row" style="flex:1;padding:13px 15px;gap:11px"><i class="fa-solid fa-mobile-screen" style="color:#26734b"></i>Mobile</span></div></div>
+</section>
+
+<section class="s" id="sales-api">
+  <aside class="side"><h5 style="color:#fff"><i class="fa-solid fa-chart-simple"></i>Sales</h5><p class="on"><i class="fa-solid fa-calendar-day"></i>Daily report</p><p><i class="fa-solid fa-receipt"></i>Sales</p><p><i class="fa-solid fa-box"></i>Products</p><p><i class="fa-solid fa-key"></i>API keys</p><p><i class="fa-solid fa-list"></i>Request log</p></aside>
+  <div class="main">
+    <div class="row"><b style="font-size:19px">Daily report</b><span class="box sp" style="padding:6px 12px;font-size:13px"><i class="fa-regular fa-calendar"></i>&nbsp; Last 7 days</span></div>
+    <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="box kpi"><small>Total sales</small><b>EGP 84,000</b><em>7 days</em></div><div class="box kpi"><small>Orders</small><b>420</b><em>60 a day</em></div><div class="box kpi"><small>Average order</small><b>EGP 200</b><em>7 days</em></div></div>
+    <div class="two">
+      <div class="box"><h4>Sales per day <span style="font-weight:400;color:#5d6178;font-size:12px">thousand EGP</span></h4><div class="bars" style="height:240px;gap:8px"><span>9<i style="height:126px;background:#0e7490"></i></span><span>11<i style="height:154px;background:#0e7490"></i></span><span>10<i style="height:140px;background:#0e7490"></i></span><span>12<i style="height:168px;background:#0e7490"></i></span><span>15<i style="height:210px;background:#0e7490"></i></span><span>14<i style="height:196px;background:#0e7490"></i></span><span>13<i style="height:182px;background:#0e7490"></i></span></div><div class="days" style="gap:8px"><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div></div>
+      <div class="box"><h4 style="margin-bottom:8px">Top products <span style="font-weight:400;color:#5d6178;font-size:12px">orders</span></h4><div class="hb">Coffee<i style="width:100%"></i><b>140</b></div><div class="hb">Tea<i style="width:75%"></i><b>105</b></div><div class="hb">Juice<i style="width:60%"></i><b>84</b></div><div class="hb">Sandwich<i style="width:40%"></i><b>56</b></div><div class="hb">Cake<i style="width:25%"></i><b>35</b></div>
+        <div class="req" style="margin-top:8px"><i class="fa-solid fa-key" style="color:#0e7490;margin-right:10px"></i><span>API key</span><span class="pill good sp">Valid</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Rebuilt from BusMora's real workspace, with the specialist agents running side by side -->
+<section class="s" id="busmora" lang="ar">
+  <aside class="side"><div class="row" dir="ltr" style="justify-content:center;gap:7px;margin-bottom:20px;color:#fff;font:600 15px Inter"><img src="src/busmora-logo.svg" alt="" style="height:25px">busmora.</div>
+    <p class="on"><i class="fa-regular fa-message"></i>مدير التسويق</p><p><i class="fa-solid fa-route"></i>خطة الطريق</p><p><i class="fa-solid fa-brain"></i>ذاكرة مشروعك</p><p><i class="fa-regular fa-calendar"></i>المحتوى والنشر</p><p><i class="fa-solid fa-chart-simple"></i>الإعلانات</p><p><i class="fa-regular fa-folder-open"></i>الملفات والتقارير</p><p><i class="fa-solid fa-gear"></i>الإعدادات</p>
+    <div class="card"><b>المهام: <bdi dir="ltr">4 / 6</bdi></b></div></aside>
+  <div class="work"><header class="row"><span style="color:#62657c">مساحة الشغل</span><i class="fa-solid fa-chevron-left" style="font-size:9px"></i><b>مدير التسويق الذكي</b><span class="lang" style="margin-right:auto"><b>عربي</b><span>EN</span></span><i class="fa-regular fa-bell"></i></header>
+    <div class="pane" style="right:10px;width:268px"><h4 class="row"><i class="fa-regular fa-message"></i>الشات</h4>
+      <div class="talk"><p class="u">جهّز لي تقرير عن سوق الشركات في مصر ومنشور للإطلاق</p>
+        <div class="r"><b>التقرير والمنشور جاهزين للمراجعة:</b><ul><li>حقائق السوق، وكل معلومة بمصدرها</li><li>المجهول مكتوب إنه مجهول</li><li>مسودة منشور بأسلوب مشروعك</li></ul><b>الخطوة التالية:</b> راجع المسودة ووافق عليها قبل النشر.
+          <div class="file row" style="margin-top:8px"><i class="fa-regular fa-file-lines"></i><span><b>تقرير بحثي: سوق الشركات</b><br><small style="color:#62657c">الإصدار 1</small></span></div></div></div>
+      <div class="say row"><span>اسأل مدير التسويق بتاعك…</span><i class="fa-regular fa-paper-plane"></i></div></div>
+    <div class="pane" style="left:10px;width:355px"><h4 class="row"><i class="fa-solid fa-sitemap"></i>لوحة متابعة الشغل</h4>
+      <div class="flow">
+        <svg viewBox="0 0 353 386" fill="none" stroke="#12b981" stroke-width="2"><path d="M176 68V108M176 162V222M176 192H70Q62 192 62 200V222M176 192H283Q291 192 291 200V222"/><path fill="#12b981" stroke="none" d="M171 106h10l-5 8zM171 220h10l-5 8zM57 220h10l-5 8zM286 220h10l-5 8z"/></svg>
+        <div class="nd" style="left:124px;top:22px"><i class="fa-solid fa-user"></i><span>You<small dir="rtl">✓ اكتمل</small></span></div>
+        <div class="nd" style="left:124px;top:115px"><i class="fa-solid fa-brain"></i><span>orchestrator<small dir="rtl">✓ اكتمل</small></span></div><span class="tl" style="left:234px;top:119px"><i class="fa-solid fa-wrench"></i> read_business_brain</span><span class="tl" style="left:234px;top:141px"><i class="fa-solid fa-wrench"></i> delegate_agent</span>
+        <div class="nd" style="left:10px;top:229px"><i class="fa-solid fa-magnifying-glass"></i><span>research<small dir="rtl">✓ اكتمل</small></span></div><div class="nd" style="left:124px;top:229px"><i class="fa-solid fa-wand-magic-sparkles"></i><span>director<small dir="rtl">✓ اكتمل</small></span></div><div class="nd" style="left:239px;top:229px"><i class="fa-solid fa-pen-nib"></i><span>content<small dir="rtl">✓ اكتمل</small></span></div>
+        <span class="tl" style="left:10px;top:283px"><i class="fa-solid fa-wrench"></i> exa_search</span><span class="tl" style="left:10px;top:305px"><i class="fa-solid fa-wrench"></i> tavily_search</span><span class="tl" style="left:10px;top:327px"><i class="fa-solid fa-wrench"></i> firecrawl_scrape</span><span class="tl" style="left:124px;top:283px"><i class="fa-solid fa-wrench"></i> read_skill</span><span class="tl" style="left:124px;top:305px"><i class="fa-solid fa-wrench"></i> create_report</span><span class="tl" style="left:239px;top:283px"><i class="fa-solid fa-wrench"></i> read_skill</span><span class="tl" style="left:239px;top:305px"><i class="fa-solid fa-wrench"></i> write_draft</span>
+      </div></div>
+  </div>
+</section>
+</body>
+</html>
