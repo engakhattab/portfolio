@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Written by tools/projects/build.mjs. Edit the text in tools/projects/content, then run it again. -->
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BusMora: did that post publish? | AbdElrahman Khattab</title>
+<meta name="description" content="How BusMora, an AI marketing SaaS for Arabic-first businesses, avoids posting twice when Facebook never answers.">
+<link rel="canonical" href="https://abdelrahmankhattab.online/work/busmora/">
+<link rel="alternate" hreflang="en" href="https://abdelrahmankhattab.online/work/busmora/">
+<link rel="alternate" hreflang="ar" href="https://abdelrahmankhattab.online/ar/work/busmora/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BusMora: did that post publish? | AbdElrahman Khattab">
+<meta property="og:description" content="How BusMora, an AI marketing SaaS for Arabic-first businesses, avoids posting twice when Facebook never answers.">
+<meta property="og:url" content="https://abdelrahmankhattab.online/work/busmora/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://abdelrahmankhattab.online/assets/imgs/personal.jpeg">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  try {
+    localStorage.setItem('lang', 'en');
+    root.setAttribute('data-theme', localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  } catch (e) { }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="icon" type="image/png" href="/assets/imgs/favicon.png">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/project.css">
+</head>
+<body class="work">
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="bg-aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="bg-grid"></div></div>
+<header class="nav" id="nav"><div class="container nav-inner">
+  <a href="/" class="logo" aria-label="Home"><span class="logo-mark">AK</span><span class="logo-text">AbdElrahman<span class="dot">.</span></span></a>
+  <nav class="work-nav" aria-label="Projects"><a href="/work/food-delivery/">Food Delivery Platform</a><a href="/work/busmora/" aria-current="page">BusMora</a><a href="/work/care-for-you/">Care for You</a><a href="/work/hr-system/">HR Management System</a><a href="/work/ip-blocker/">IP Blocker API</a></nav>
+  <div class="nav-actions">
+    <a class="icon-btn lang-btn" href="/ar/work/busmora/" lang="ar" hreflang="ar" aria-label="عرض الصفحة بالعربية"><span class="lang-label">ع</span></a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i></button>
+    <a class="btn btn-sm btn-primary nav-cta" href="/#contact">Let’s talk</a>
+  </div>
+</div></header>
+<main id="main">
+<section class="case-head"><div class="wrap">
+  <div><a class="back" href="/#projects"><svg class="i i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>All projects</a>
+  <h1>BusMora</h1><p class="lead">An AI marketing director for small Arabic-first businesses. Owners confirm the facts about their business, get marketing work prepared, and approve anything before it goes out.</p>
+  <p class="actions"><a class="btn btn-primary" href="https://www.busmora.com"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>Live site</span></a><a class="btn btn-ghost" href="https://github.com/engakhattab/busmora"><i class="fa-brands fa-github" aria-hidden="true"></i><span>Code</span></a></p></div>
+  <dl class="facts facts-card"><div><dt>Built with</dt><dd>Next.js, React, TypeScript, Supabase (PostgreSQL)</dd></div><div><dt>Status</dt><dd>Prototype in invite-only beta. A rewrite has started.</dd></div></dl>
+</div></section>
+<section id="publish" class="live" aria-labelledby="publish-t"><div class="wrap">
+  <div class="live-head"><h2 id="publish-t">Did that post publish?</h2><p class="lead">A post goes to Facebook and the connection goes quiet. Sending it again could post it twice. Publish the post and see what it does.</p></div>
+  <div class="console reveal" data-flow>
+  <div class="bar">
+    <div class="modes" role="group" aria-label="What happens?"><i class="thumb" aria-hidden="true"></i><button type="button" data-case="confirmed" aria-pressed="false">Facebook confirms</button><button type="button" data-case="changed" aria-pressed="false">The Page was reconnected</button><button type="button" data-case="timeout" aria-pressed="true">The reply never comes</button></div>
+    <p class="clock" aria-hidden="true"><bdi lang="en" dir="ltr" data-clock>0.0</bdi> s<span>Slowed down so you can follow it</span></p>
+    <button class="replay" type="button" data-replay disabled><svg class="i i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>Replay</button>
+  </div>
+    <div class="stage flow" data-stage>
+      <section class="device" data-device data-result="timeout" data-tone="bad">
+        <h3>What the business owner sees</h3>
+        <p class="ph-top"><b>BusMora</b></p>
+        <div class="ph-body">
+          <div class="ph-view" data-view="idle"><p class="stamp quiet">Approved, ready to send</p><p class="post">New evening hours start Sunday. Message us to book.</p></div>
+          <div class="ph-view" data-view="confirmed"><div class="stamp notice ok"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><p><b>Published</b>Published on Facebook</p></div><p class="post">New evening hours start Sunday. Message us to book.</p><p class="mock">View on Facebook</p></div><div class="ph-view" data-view="changed"><div class="stamp notice stop"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><p><b>On hold</b>The Facebook connection changed. Approve the send again after reconnecting.</p></div><p class="post">New evening hours start Sunday. Message us to book.</p></div><div class="ph-view on" data-view="timeout"><div class="stamp notice stop"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><p><b>Needs review</b>We could not confirm whether Facebook published this post. Check your Page before retrying.</p></div><p class="post">New evening hours start Sunday. Message us to book.</p><p class="mock">I checked, prepare retry</p></div>
+        </div>
+        <button class="claim act" type="button" data-action>Publish the post</button>
+      </section>
+      <i class="wire" data-wire aria-hidden="true"></i>
+      <section class="server" data-server>
+        <div class="entry-row"><span data-entry class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><h3>The publishing gate</h3><p class="req" lang="en" dir="ltr">claim_post_publish → Composio → Facebook</p></div>
+        <i class="down" data-rail aria-hidden="true"><i></i></i>
+        <ol class="checks"><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>This version was never sent before</span><em>Passed</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>The owner approved it</span><em>Passed</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>The Facebook connection is unchanged</span><em>Passed</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>Nothing is holding the post</span><em>Passed</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>Record the attempt before sending</span><em>Passed</em></li><li class="stopped" data-check><span class="port stop" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>Facebook confirms it</span><em>Stopped here</em></li></ol>
+        <div class="outside" data-outside><span class="port" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><b>Facebook</b><span class="patience" aria-hidden="true"><i data-patience></i></span></div>
+      </section>
+      <span class="packet" data-packet aria-hidden="true" lang="en" dir="ltr"></span>
+    </div>
+    <div class="whys"><div class="why-one after" data-why="confirmed" data-say="Facebook confirms. All checks passed. Published on Facebook">
+        <div class="log late"><h3>Full answer</h3><p class="http ok"><bdi lang="en">{ kind: 'confirmed', providerPostId: … }</bdi></p></div>
+        <div><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/src/server/publishing/composio-provider.ts#L134-L144">The sender, in TypeScript<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/supabase/migrations/20261121130000_post_approval_and_publish.sql#L157-L192">The gate, in SQL<span class="sr"> (opens GitHub)</span></a></li></ul><p class="why">It reports “published” only after reading a post ID back from Facebook.</p></div>
+      </div><div class="why-one after" data-why="changed" data-say="The Page was reconnected. Stopped at: The Facebook connection is unchanged. The Facebook connection changed. Approve the send again after reconnecting.">
+        <div class="log late"><h3>Full answer</h3><p class="http stop"><bdi lang="en">{ state: 'held', reason: 'auth_changed' }</bdi></p></div>
+        <div><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/supabase/migrations/20261121130000_post_approval_and_publish.sql#L170-L176">The gate, in SQL<span class="sr"> (opens GitHub)</span></a></li></ul><p class="why">The old approval is withdrawn, because it was given for a different connection.</p></div>
+      </div><div class="why-one after on" data-why="timeout" data-say="The reply never comes. Stopped at: Facebook confirms it. We could not confirm whether Facebook published this post. Check your Page before retrying.">
+        <div class="log late"><h3>Full answer</h3><p class="http stop"><bdi lang="en">{ kind: 'uncertain', code: 'timeout' }</bdi></p></div>
+        <div><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/src/server/publishing/composio-provider.ts#L133-L151">The sender, in TypeScript<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/src/screens/CalendarPage.tsx#L781">The screen, in React<span class="sr"> (opens GitHub)</span></a></li></ul><p class="why">Sending again could post twice. So it never retries by itself: a person checks the Page first.</p></div>
+      </div></div>
+    <p class="sr" role="status" data-said></p>
+  </div>
+  <p class="model">A model of the real code with a sample post. It runs in your browser, with no server involved. A database constraint backs up the duplicate check.</p>
+</div></section>
+<script type="application/json" id="flow-data">{"cases":[{"id":"confirmed","stop":0,"packet":"OK"},{"id":"changed","stop":3,"packet":"held"},{"id":"timeout","stop":6,"packet":"?"}],"packet":"POST","words":{"action":"Publish the post","sent":"Publishing…","again":"Run it again"},"states":{"passed":"Passed","stopped":"Stopped here","later":"Not reached","unknown":"Unknown","asking":"Waiting…"}}</script>
+<section class="split" aria-labelledby="decisions-t"><div class="wrap"><div class="split-head reveal"><h2 id="decisions-t">Two more limits in the code</h2></div><div class="split-body"><ul class="decisions"><li class="reveal"><h3>Ads reports that cannot spend</h3><dl><div><dt>What it does</dt><dd>The ads feature may call two tools, both read-only. Anything else is refused in code, not by a prompt.</dd></div><div><dt>The cost</dt><dd>Owners still change their ads on Facebook.</dd></div></dl><ul class="links"><li><a href="https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/src/features/meta-ads/tools.ts#L3-L15">Check it yourself<span class="sr">: Ads reports that cannot spend</span><span class="sr"> (opens GitHub)</span></a></li></ul></li><li class="reveal"><h3>Quota reserved before the work</h3><dl><div><dt>What it does</dt><dd>A heavy task takes its place in the quota before it runs, and gives it back if the task fails.</dd></div><div><dt>The cost</dt><dd>Each run needs a record that someone closes, so abandoned ones expire.</dd></div></dl><ul class="links"><li><a href="https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/supabase/migrations/20261126000000_promo_codes_and_heavy_quota.sql#L254-L307">Check it yourself<span class="sr">: Quota reserved before the work</span><span class="sr"> (opens GitHub)</span></a></li></ul></li></ul></div></div></section><section class="today" aria-labelledby="today-t"><div class="wrap"><h2 id="today-t" class="reveal">What exists today</h2>
+  <div class="three"><div class="g1 reveal" style="--i:0"><h3>Built in the prototype</h3><ul><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Chat with a team of AI agents</span></li><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Business facts imported from a website</span></li><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Post drafts and a marketing roadmap</span></li><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Facebook publishing and scheduling</span></li><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Read-only Meta Ads reports</span></li><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Invite codes and usage quotas</span></li></ul></div><div class="g2 reveal" style="--i:1"><h3>Partly there</h3><ul><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Publishing works for Facebook only</span></li><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>The marketing analyst agent is not switched on</span></li></ul></div><div class="g3 reveal" style="--i:2"><h3>Planned</h3><ul><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Instagram and X</span></li><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Image generation</span></li><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Payments</span></li><li><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>Managing ads</span></li></ul></div></div>
+</div></section>
+<section class="onward"><div class="wrap"><a class="on-card reveal" href="/work/care-for-you/"><span class="on-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span><span class="on-text"><span class="on-label">Next project</span><span class="on-name">Care for You<svg class="i i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="on-lead">An assistant that answers medical questions from official guidelines, shows its sources, and stays quiet when they are not good enough.</span></span></a></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><p>© 2026 AbdElrahman Khattab · Built by hand with HTML, CSS & JS</p><a href="/#projects" class="link-arrow">All projects</a></div></footer>
+<script type="module" src="/assets/js/work/page.js"></script>
+<script type="module" src="/assets/js/work/flow.js"></script>
+</body>
+</html>

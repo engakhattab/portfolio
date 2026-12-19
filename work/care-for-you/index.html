@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Written by tools/projects/build.mjs. Edit the text in tools/projects/content, then run it again. -->
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care for You: would you answer this? | AbdElrahman Khattab</title>
+<meta name="description" content="Care for You answers medical questions only when its sources back the answer. Try the scoring rule yourself.">
+<link rel="canonical" href="https://abdelrahmankhattab.online/work/care-for-you/">
+<link rel="alternate" hreflang="en" href="https://abdelrahmankhattab.online/work/care-for-you/">
+<link rel="alternate" hreflang="ar" href="https://abdelrahmankhattab.online/ar/work/care-for-you/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Care for You: would you answer this? | AbdElrahman Khattab">
+<meta property="og:description" content="Care for You answers medical questions only when its sources back the answer. Try the scoring rule yourself.">
+<meta property="og:url" content="https://abdelrahmankhattab.online/work/care-for-you/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://abdelrahmankhattab.online/assets/imgs/personal.jpeg">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  try {
+    localStorage.setItem('lang', 'en');
+    root.setAttribute('data-theme', localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  } catch (e) { }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="icon" type="image/png" href="/assets/imgs/favicon.png">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/project.css">
+</head>
+<body class="work">
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="bg-aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="bg-grid"></div></div>
+<header class="nav" id="nav"><div class="container nav-inner">
+  <a href="/" class="logo" aria-label="Home"><span class="logo-mark">AK</span><span class="logo-text">AbdElrahman<span class="dot">.</span></span></a>
+  <nav class="work-nav" aria-label="Projects"><a href="/work/food-delivery/">Food Delivery Platform</a><a href="/work/busmora/">BusMora</a><a href="/work/care-for-you/" aria-current="page">Care for You</a><a href="/work/hr-system/">HR Management System</a><a href="/work/ip-blocker/">IP Blocker API</a></nav>
+  <div class="nav-actions">
+    <a class="icon-btn lang-btn" href="/ar/work/care-for-you/" lang="ar" hreflang="ar" aria-label="عرض الصفحة بالعربية"><span class="lang-label">ع</span></a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i></button>
+    <a class="btn btn-sm btn-primary nav-cta" href="/#contact">Let’s talk</a>
+  </div>
+</div></header>
+<main id="main">
+<section class="case-head"><div class="wrap">
+  <div><a class="back" href="/#projects"><svg class="i i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>All projects</a>
+  <h1>Care for You</h1><p class="lead">An assistant that answers medical questions from official guidelines, shows its sources, and stays quiet when they are not good enough.</p>
+  <p class="actions"><a class="btn btn-primary" href="https://github.com/mohamed-hossam1/hackathon-rag"><i class="fa-brands fa-github" aria-hidden="true"></i><span>Code</span></a></p></div>
+  <dl class="facts facts-card"><div><dt>Built with</dt><dd>Python, FastAPI, Qdrant, Supabase, LLM APIs</dd></div><div><dt>Result</dt><dd>2nd place, AI Hackathon 2026</dd></div></dl>
+</div></section>
+<section id="evidence" class="live" aria-labelledby="evidence-t"><div class="wrap">
+  <div class="live-head"><h2 id="evidence-t">Would you answer this?</h2><p class="lead">Choose which passages the answer may cite, then check it. Each passage is judged, the score is added up, and only then does anyone see a reply.</p></div><noscript><p class="lead">Switching passages needs JavaScript. This is one of the possible results.</p></noscript>
+  <div class="console reveal" data-evidence>
+  <div class="bar">
+    <p class="bar-title">Which passages does the answer cite?</p>
+    <p class="clock" aria-hidden="true"><bdi lang="en" dir="ltr" data-clock>0.0</bdi> s<span>Slowed down so you can follow it</span></p>
+    <button class="replay" type="button" data-replay disabled><svg class="i i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>Replay</button>
+  </div>
+    <div class="stage weigh" data-stage>
+      <fieldset class="passages"><legend class="sr">Which passages does the answer cite?</legend>
+        <label class="supports" data-passage="a"><input type="checkbox" name="cite" value="a" data-verdict="supports" checked><span class="tick" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="quote">“Wash your hands with soap for 40 to 60 seconds.”</span><em data-verdict-word>Supports</em><span class="port" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><b>–</b></span></label><label class="not_supported" data-passage="b"><input type="checkbox" name="cite" value="b" data-verdict="not_supported" checked><span class="tick" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="quote">“Use soap and clean running water.”</span><em data-verdict-word>Gives no time</em><span class="port" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><b>–</b></span></label><label class="not_supported" data-passage="c"><input type="checkbox" name="cite" value="c" data-verdict="not_supported" checked><span class="tick" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="quote">“Dry your hands with a clean towel.”</span><em data-verdict-word>Gives no time</em><span class="port" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><b>–</b></span></label><label data-passage="d"><input type="checkbox" name="cite" value="d" data-verdict="contradicts"><span class="tick" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="quote">“A quick 5-second rinse is enough.”</span><em data-verdict-word>Not cited</em><span class="port" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><b>–</b></span></label>
+      </fieldset>
+      <section class="scale"><h3>Evidence score</h3>
+        <p class="sum"><bdi lang="en" dir="ltr" data-sum>1 ÷ 3 = 0.33</bdi></p>
+        <div class="meter" aria-hidden="true"><span data-fill style="transform:scaleX(0.33)"></span><i></i></div>
+        <p class="fine" data-fine>needs 0.40</p>
+        <p class="verdict stop" data-gate><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b>Not enough evidence</b><em>Stopped here</em></p>
+        <button class="claim act" type="button" data-action>Check the answer</button>
+      </section>
+      <section class="device chat"><h3>What the person sees</h3><p class="ph-top"><b>Care for You</b><span class="ph-state">Chat</span></p>
+        <p class="ask">How long should I wash my hands?</p><div class="reply" data-reply data-state="stop"><p>I couldn’t find sufficient evidence in the uploaded documents to answer this question.</p><p></p></div></section>
+      <span class="packet" data-packet aria-hidden="true" lang="en" dir="ltr"></span>
+    </div>
+    <div class="after"><div class="log"><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/mohamed-hossam1/hackathon-rag/blob/c8bcfbe42843143f8d1c68ad9bdc8c1cd192ee39/src/validation/citation_validator.py#L222-L257">The scoring rule, in Python<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/mohamed-hossam1/hackathon-rag/blob/c8bcfbe42843143f8d1c68ad9bdc8c1cd192ee39/src/services/rag_service.py#L228-L245">Where it stops<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/mohamed-hossam1/hackathon-rag/blob/c8bcfbe42843143f8d1c68ad9bdc8c1cd192ee39/src/config.py#L47">The 0.40 limit<span class="sr"> (opens GitHub)</span></a></li></ul></div><div><p class="why" data-reason>Only one of these passages gives a time. Vague sources count against the answer, not for it.</p></div></div>
+    <p class="sr" role="status" data-said></p>
+  </div>
+  <p class="model">A model of the real scoring rule with sample passages, not medical advice. In the app a language model judges each passage; here those verdicts are set in advance. Claims about doses or treatment count double.</p>
+</div></section>
+<script type="application/json" id="evidence-data">{"answer":"Wash your hands with soap for 40 to 60 seconds.","refuse":"I couldn’t find sufficient evidence in the uploaded documents to answer this question.","high":"High confidence","medium":"Medium confidence","sources":"Sources cited: ","sep":", ","supports":"Supports","not_supported":"Gives no time","contradicts":"Contradicts","notCited":"Not cited","yes":"Enough evidence","no":"Not enough evidence","yesDo":"Answer","noDo":"Stopped here","barYes":"Answered, with sources","barNo":"No answer given","needs":"needs 0.40","cap":"One source alone is capped at 0.95.","floor":"The score never goes below 0.","whyOk":"Enough of the cited passages back the claim, so it answers and says how sure it is.","whyWeak":"Only one of these passages gives a time. Vague sources count against the answer, not for it.","whyVague":"None of these passages gives a time, so nothing backs the claim.","whyContra":"One source disagrees. A contradiction costs 1.5 times what a supporting passage earns, so it stops.","whyNone":"Nothing is cited, so there is nothing to trust.","action":"Check the answer","sent":"Checking…","again":"Check it again","waiting":"Not checked yet","draft":"Draft answer, not shown yet"}</script>
+<section class="split" aria-labelledby="path-t"><div class="wrap"><div class="split-head reveal"><h2 id="path-t">From question to answer</h2><p>Most of the work happens before and after the language model, not inside it.</p></div><div class="split-body"><ol class="path arrive"><li style="--i:0"><i class="thread" aria-hidden="true"></i><span class="node" aria-hidden="true"></span><div><h3>Read</h3><p>Guidelines in PDF, Word or text are cleaned and split into passages. Scanned pages go through OCR.</p></div></li><li style="--i:1"><i class="thread" aria-hidden="true"></i><span class="node" aria-hidden="true"></span><div><h3>Search two ways</h3><p>By meaning, and by exact words. Medical terms often need both.</p></div></li><li style="--i:2"><i class="thread" aria-hidden="true"></i><span class="node" aria-hidden="true"></span><div><h3>Merge and re-rank</h3><p>The result lists are combined, then a second model puts the best passages first.</p></div></li><li style="--i:3"><i class="thread" aria-hidden="true"></i><span class="node" aria-hidden="true"></span><div><h3>Write</h3><p>The language model answers from those passages only, and cites each one.</p></div></li><li style="--i:4"><i class="thread" aria-hidden="true"></i><span class="node" aria-hidden="true"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><div><h3>Check</h3><p>Every citation is checked against its passage. That gives the score above.</p></div></li></ol><ul class="links"><li><a href="https://github.com/mohamed-hossam1/hackathon-rag/blob/c8bcfbe42843143f8d1c68ad9bdc8c1cd192ee39/src/services/rag_service.py#L87-L99">The searches<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/mohamed-hossam1/hackathon-rag/blob/c8bcfbe42843143f8d1c68ad9bdc8c1cd192ee39/src/services/rag_service.py#L457-L495">The merge<span class="sr"> (opens GitHub)</span></a></li></ul></div></div></section><section class="split" aria-labelledby="open-t"><div class="wrap"><div class="split-head reveal"><h2 id="open-t">Known limits</h2></div><div class="split-body"><ul class="open-list reveal"><li><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>While an answer streams, words can appear before the check finishes</span></li><li><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><span>The search model is trained for English, so Arabic questions need better support</span></li></ul></div></div></section>
+<section class="onward"><div class="wrap"><a class="on-card reveal" href="/work/hr-system/"><span class="on-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span><span class="on-text"><span class="on-label">Next project</span><span class="on-name">HR Management System<svg class="i i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="on-lead">Leave, attendance, trips, documents and pay in one place, with rules the server enforces for every role.</span></span></a></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><p>© 2026 AbdElrahman Khattab · Built by hand with HTML, CSS & JS</p><a href="/#projects" class="link-arrow">All projects</a></div></footer>
+<script type="module" src="/assets/js/work/page.js"></script>
+<script type="module" src="/assets/js/work/evidence.js"></script>
+</body>
+</html>

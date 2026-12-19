@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AbdElrahman Khattab | Full-Stack .NET &amp; Angular Developer</title>
   <meta name="description"
-    content="AbdElrahman Khattab — Full-stack .NET & Angular developer specialized in the back end: ASP.NET Core, EF Core, SQL Server, Clean Architecture, DDD and CQRS. Also builds AI features — 2nd place at the AI Hackathon 2026 with a medical RAG assistant." />
+    content="AbdElrahman Khattab, full-stack .NET & Angular developer specialized in the back end: ASP.NET Core, EF Core, SQL Server, Clean Architecture, DDD and CQRS. Also builds AI features: 2nd place at the AI Hackathon 2026 with a medical RAG assistant." />
   <meta name="author" content="AbdElrahman Khattab" />
   <meta name="theme-color" content="#0e0e10" />
 
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://abdelrahmankhattab.online/" />
   <meta property="og:title" content="AbdElrahman Khattab | Full-Stack .NET &amp; Angular Developer" />
   <meta property="og:description"
-    content="Full-stack .NET & Angular developer specialized in the back end, with AI on top — 2nd place, AI Hackathon 2026." />
+    content="Full-stack .NET & Angular developer specialized in the back end, with AI on top. 2nd place, AI Hackathon 2026." />
   <meta property="og:image" content="https://abdelrahmankhattab.online/assets/imgs/personal.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -60,7 +60,7 @@
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="container nav-inner">
-      <a href="#home" class="logo" aria-label="AbdElrahman Khattab — home">
+      <a href="#home" class="logo" aria-label="AbdElrahman Khattab, home">
         <span class="logo-mark">AK</span>
         <span class="logo-text">AbdElrahman<span class="dot">.</span></span>
       </a>
@@ -76,6 +76,9 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="palette-btn" id="palette-open" type="button" aria-haspopup="dialog" aria-label="Open quick menu">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><kbd class="mono">Ctrl K</kbd>
+        </button>
         <button class="icon-btn lang-btn" id="lang-toggle" type="button" aria-label="عرض الموقع بالعربية"
           lang="ar"><span class="lang-label">ع</span></button>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
@@ -96,7 +99,7 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <a href="#ai" class="award-pill" data-reveal>
+          <a href="/work/care-for-you/" class="award-pill" data-reveal>
             <span class="medal">🥈</span>
             <span><strong>2nd Place</strong> · AI Hackathon 2026</span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -107,14 +110,12 @@
 
           <p class="hero-role" data-reveal style="--d:.25s">
             <span class="mono prompt">&gt;</span>
-            <span class="typed" id="typed" aria-live="polite">Full-Stack .NET &amp; Angular Developer</span><span
-              class="caret" aria-hidden="true"></span>
+            <span class="typed" id="typed">Full-Stack .NET &amp; Angular Developer</span>
           </p>
 
           <p class="hero-sub" data-reveal style="--d:.35s">
             Full-stack developer <em>specialized in the back end</em>. I build production-style
-            <strong>C# / ASP.NET Core</strong> APIs with <strong>Angular</strong> front ends — Clean Architecture,
-            DDD, CQRS, OAuth 2.0 / OIDC and hundreds of automated tests — and I add <strong>AI</strong> where it
+            <strong>C# / ASP.NET Core</strong> APIs with <strong>Angular</strong> front ends using Clean Architecture, DDD, CQRS, OAuth 2.0 / OIDC and hundreds of automated tests. I add <strong>AI</strong> where it
             helps: my medical RAG assistant took 2nd place at the AI Hackathon 2026.
           </p>
 
@@ -163,14 +164,14 @@
 
           <div class="float-card fc-1" aria-hidden="true">
             <span class="fc-icon green"><i class="fa-solid fa-circle-check"></i></span>
-            <span><strong>600+ tests</strong><small>passing · Clean Architecture</small></span>
+            <span><strong>1,500+ tests</strong><small>passing · Clean Architecture</small></span>
           </div>
           <div class="float-card fc-2" aria-hidden="true">
             <span class="fc-icon gold"><i class="fa-solid fa-trophy"></i></span>
             <span><strong>2nd / 15,000+</strong><small>AI Hackathon applicants</small></span>
           </div>
           <div class="float-card fc-3 mono" aria-hidden="true">
-            <span class="c-key">await</span> <span class="c-fn">mediator</span>.Send(<span class="c-str">cmd</span>)
+            <span class="c-key">await</span> <span class="c-fn">handler</span>.Handle(<span class="c-str">cmd</span>)
           </div>
         </div>
       </div>
@@ -178,8 +179,8 @@
       <!-- Stats -->
       <div class="container">
         <ul class="stats" data-reveal style="--d:.3s">
-          <li><strong><span data-count="990">0</span>+</strong><span>Automated tests across my .NET projects</span></li>
-          <li><strong><span data-count="5">0</span></strong><span>Back-end systems built — 2 with Angular front ends</span></li>
+          <li><strong><span data-count="2000" data-format="k">0</span>+</strong><span>Automated tests across my .NET &amp; Angular projects</span></li>
+          <li><strong><span data-count="5">0</span></strong><span>Back-end systems built, 2 with Angular front ends</span></li>
           <li><strong><span data-count="2">0</span><sup>nd</sup></strong><span>Place, AI Hackathon 2026 (15,000+ applicants)</span></li>
           <li><strong><span data-count="7">0</span></strong><span>Training tracks &amp; certifications</span></li>
         </ul>
@@ -194,54 +195,61 @@
     <section class="section" id="featured" aria-labelledby="featured-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="eyebrow mono"><span>01</span> Featured project</p>
+          <p class="eyebrow mono">Featured project</p>
           <h2 id="featured-title">Talabat-like <span class="grad">Food-Delivery Platform</span></h2>
           <p class="lead">
             A full-stack .NET + Angular system I started during my <strong>Link Development</strong> internship and
             kept building afterwards: an enterprise-grade back end with separate <strong>Customer, Delivery and Admin
-            APIs</strong>, a central identity server, a DDD domain model with CQRS via MediatR, Redis cart caching, an
-            Angular customer app — and <strong>600+ automated
+            APIs</strong>, a central identity server, a DDD domain model with CQRS handlers, an Angular customer app, and <strong>1,500+ automated
             tests</strong> keeping it all honest.
           </p>
         </header>
 
         <div class="featured-grid">
           <!-- Animated architecture stack: a request travels from the Angular app down to SQL Server -->
-          <div class="arch card" data-reveal="left" aria-label="Architecture of the platform">
-            <div class="arch-track" aria-hidden="true"><span class="arch-packet"></span></div>
+          <div class="arch card" id="arch" data-reveal="left" role="group" aria-label="Architecture of the platform">
+            <div class="arch-head">
+              <code class="mono">POST /api/me/checkout</code>
+              <button class="btn btn-sm btn-ghost" id="arch-run" type="button">
+                <i class="fa-solid fa-play" aria-hidden="true"></i><span>Trace a request</span>
+              </button>
+            </div>
+            <div class="arch-stack">
+            <div class="arch-track" aria-hidden="true"><span class="arch-fill"></span></div>
 
-            <div class="arch-layer" style="--i:0">
+            <button class="arch-layer" type="button" aria-pressed="false">
               <span class="arch-icon" style="--c:#dd0031"><i class="fa-brands fa-angular"></i></span>
-              <div><strong>Angular customer app</strong><small>Browse · menu · cart · checkout · order history</small></div>
+              <span class="arch-copy"><strong>Angular customer app</strong><small>Browse · menu · cart · checkout · order history</small></span>
               <span class="arch-tag mono">client</span>
-            </div>
-            <div class="arch-layer" style="--i:1">
+            </button>
+            <button class="arch-layer" type="button" aria-pressed="false">
               <span class="arch-icon" style="--c:#f59e0b"><i class="fa-solid fa-key"></i></span>
-              <div><strong>Duende IdentityServer</strong><small>OAuth 2.0 / OIDC · PKCE · roles · custom JWT claims</small></div>
+              <span class="arch-copy"><strong>Duende IdentityServer</strong><small>OAuth 2.0 / OIDC · PKCE · roles · custom JWT claims</small></span>
               <span class="arch-tag mono">auth</span>
-            </div>
-            <div class="arch-layer apis" style="--i:2">
+            </button>
+            <button class="arch-layer apis" type="button" aria-pressed="false">
               <span class="arch-icon" style="--c:#38bdf8"><i class="fa-solid fa-plug"></i></span>
-              <div class="api-pills">
-                <span>Customer API</span><span>Delivery API</span><span>Admin API</span>
-              </div>
+              <span class="api-pills">
+                <span>Customer API</span><span>Delivery API</span><span>Admin API</span></span>
               <span class="arch-tag mono">api</span>
-            </div>
-            <div class="arch-layer" style="--i:3">
+            </button>
+            <button class="arch-layer" type="button" aria-pressed="false">
               <span class="arch-icon" style="--c:#34d399"><i class="fa-solid fa-diagram-project"></i></span>
-              <div><strong>Application · CQRS</strong><small>MediatR command &amp; query handlers</small></div>
+              <span class="arch-copy"><strong>Application · CQRS</strong><small>One plain handler per use case</small></span>
               <span class="arch-tag mono">app</span>
-            </div>
-            <div class="arch-layer" style="--i:4">
+            </button>
+            <button class="arch-layer" type="button" aria-pressed="false">
               <span class="arch-icon" style="--c:#34d399"><i class="fa-solid fa-cubes"></i></span>
-              <div><strong>Domain · DDD</strong><small>Aggregates for cart expiry, checkout, delivery assignment</small></div>
+              <span class="arch-copy"><strong>Domain · DDD</strong><small>Aggregates for cart expiry, checkout, delivery assignment</small></span>
               <span class="arch-tag mono">domain</span>
-            </div>
-            <div class="arch-layer" style="--i:5">
+            </button>
+            <button class="arch-layer" type="button" aria-pressed="false">
               <span class="arch-icon" style="--c:#eab308"><i class="fa-solid fa-database"></i></span>
-              <div><strong>Infrastructure</strong><small>EF Core · SQL Server · Redis cart cache · RowVersion</small></div>
+              <span class="arch-copy"><strong>Infrastructure</strong><small>EF Core · SQL Server · RowVersion</small></span>
               <span class="arch-tag mono">infra</span>
+            </button>
             </div>
+            <p class="arch-detail" id="arch-detail" aria-live="polite"></p>
           </div>
 
           <div class="feature-list" data-reveal="right">
@@ -251,15 +259,13 @@
                 <span class="mono">~/Talabat_API</span>
                 <span class="tag-mini">illustrative</span>
               </div>
-              <pre class="term-body mono"><span class="t-line"><span class="t-prompt">$</span> dotnet test</span><span class="t-line t-dim">Architecture tests ······· <b>passed</b></span><span class="t-line t-dim">Domain &amp; application ··· <b>passed</b></span><span class="t-line t-dim">SQL Server integration (Testcontainers) ··· <b>passed</b></span><span class="t-line t-ok">✔ Passed! 600+ tests, 0 failed</span></pre>
+              <pre class="term-body mono"><span class="t-line"><span class="t-prompt">$</span> dotnet test</span><span class="t-line t-dim">Architecture tests ······· <b>passed</b></span><span class="t-line t-dim">Domain &amp; application ··· <b>passed</b></span><span class="t-line t-dim">SQL Server integration (Testcontainers) ··· <b>passed</b></span><span class="t-line t-ok">✔ Passed! 969 tests, 0 failed</span></pre>
             </div>
             <article class="feat">
               <span class="feat-icon"><i class="fa-solid fa-layer-group"></i></span>
               <div>
                 <h3>Clean Architecture, DDD &amp; CQRS</h3>
-                <p>Zero infrastructure leakage into the domain — enforced by architecture tests. CQRS via MediatR
-                  separates reads and writes; optimistic concurrency (RowVersion) stops two couriers from taking the
-                  same order, and Redis caches shopping carts.</p>
+                <p>Zero infrastructure leakage into the domain, enforced by architecture tests. Separate command and query handlers keep reads and writes apart, and optimistic concurrency (RowVersion) stops two couriers from taking the same order.</p>
               </div>
             </article>
             <article class="feat">
@@ -274,14 +280,15 @@
               <span class="feat-icon"><i class="fa-brands fa-angular"></i></span>
               <div>
                 <h3>Angular, end to end</h3>
-                <p>The customer app is built against the APIs' OpenAPI contracts — browse, menu, cart, checkout and
+                <p>The customer app is built against the APIs' OpenAPI contracts: browse, menu, cart, checkout and
                   order history.</p>
               </div>
             </article>
             <div class="chips">
-              <span>.NET</span><span>ASP.NET Core</span><span>MediatR</span><span>EF Core</span><span>SQL Server</span><span>Redis</span><span>Duende IdentityServer</span><span>Angular</span><span>xUnit</span><span>Testcontainers</span>
+              <span>.NET</span><span>ASP.NET Core</span><span>EF Core</span><span>SQL Server</span><span>Duende IdentityServer</span><span>Angular</span><span>xUnit</span><span>Testcontainers</span>
             </div>
             <div class="btn-row">
+              <a class="btn btn-primary" href="/work/food-delivery/"><span>See the live walkthrough</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
               <a class="btn btn-ghost" href="https://github.com/engakhattab/Talabat_API" target="_blank"
                 rel="noopener"><i class="fa-brands fa-github"></i><span>API repo</span></a>
               <a class="btn btn-ghost" href="https://github.com/engakhattab/talabat-frontend" target="_blank"
@@ -296,12 +303,31 @@
     <section class="section" id="experience" aria-labelledby="exp-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="eyebrow mono"><span>02</span> Experience</p>
+          <p class="eyebrow mono">Experience</p>
           <h2 id="exp-title">Where I've <span class="grad">worked</span></h2>
         </header>
 
         <div class="timeline" id="timeline">
           <div class="timeline-line" aria-hidden="true"><span class="timeline-fill"></span></div>
+
+          <article class="tl-item" data-reveal="left">
+            <span class="tl-dot" aria-hidden="true"><i class="fa-solid fa-sitemap"></i></span>
+            <div class="tl-card card">
+              <div class="tl-head">
+                <div>
+                  <h3>Software Head</h3>
+                  <p class="tl-org">AZEX · Volunteer</p>
+                </div>
+                <span class="tl-date mono">Current</span>
+              </div>
+              <ul>
+                <li>Lead the <b>front-end, back-end, C++ and AI</b> committees of a leading volunteer team at Al-Azhar University’s Faculty of Engineering.</li>
+                <li>Act as <b>project manager</b>: plan each committee’s work, follow its progress and solve problems as they come up.</li>
+                <li>Guide the team, its instructors and its students from plan to delivery.</li>
+              </ul>
+              <button class="tl-more" type="button" aria-expanded="false"><span>Show more</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            </div>
+          </article>
 
           <article class="tl-item" data-reveal="left">
             <span class="tl-dot" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
@@ -311,21 +337,15 @@
                   <h3>Back-End .NET Intern</h3>
                   <p class="tl-org">Link Development</p>
                 </div>
-                <span class="tl-date mono">Jul 2026 — Aug 2026</span>
+                <span class="tl-date mono">Jul 2026 to Aug 2026</span>
               </div>
-              <p class="tl-sub">Talabat-like food-delivery platform · .NET, EF Core, SQL Server, Duende IdentityServer,
-                Angular</p>
               <ul>
-                <li>Applied CQRS, Domain-Driven Design, system design and software architecture from the training by
-                  building a Talabat-like platform — and kept developing it after the internship.</li>
-                <li>Layered Clean Architecture with separate <b>Customer, Delivery and Admin APIs</b> and an identity
-                  server (OAuth 2.0 / OpenID Connect, authorization code + PKCE, role-based access).</li>
-                <li>DDD aggregates and domain services for cart expiry, checkout validation and delivery assignment,
-                  with CQRS via MediatR, Redis cart caching and optimistic concurrency (RowVersion) to prevent conflicting
-                  courier assignments.</li>
-                <li>Built the Angular customer app end to end and covered the back end with <b>600+ automated
-                    tests</b>, including architecture tests and SQL Server integration tests with Testcontainers.</li>
+                <li>Built a Talabat-like platform with separate <b>Customer, Delivery and Admin APIs</b>, and kept developing it after the internship.</li>
+                <li>Applied Clean Architecture, DDD and CQRS, with OAuth 2.0 / OIDC sign-in and role-based access.</li>
+                <li>Used optimistic concurrency (RowVersion) so two couriers can never take the same order.</li>
+                <li>Built the Angular customer app, with <b>1,500+ automated tests</b> across the platform.</li>
               </ul>
+              <button class="tl-more" type="button" aria-expanded="false"><span>Show more</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             </div>
           </article>
 
@@ -337,13 +357,11 @@
                   <h3>Technical Support Specialist</h3>
                   <p class="tl-org">Arkan for Digital Technology</p>
                 </div>
-                <span class="tl-date mono">May 2025 — May 2026</span>
+                <span class="tl-date mono">May 2025 to May 2026</span>
               </div>
               <ul>
-                <li>Supported business clients using ERP, POS and invoicing software, resolving day-to-day issues in
-                  their sales and invoicing operations.</li>
-                <li>Guided clients through an e-invoicing application that automates invoice submission to the
-                  Egyptian Tax Authority (ETA) portal.</li>
+                <li>Solved daily sales and invoicing issues for businesses using ERP and POS software.</li>
+                <li>Guided clients through automated e-invoicing to the Egyptian Tax Authority (ETA).</li>
               </ul>
             </div>
           </article>
@@ -353,15 +371,14 @@
             <div class="tl-card card">
               <div class="tl-head">
                 <div>
-                  <h3>Back-End Instructor (.NET) — Volunteer</h3>
+                  <h3>Back-End Instructor (.NET), Volunteer</h3>
                   <p class="tl-org">Az-SENCS</p>
                 </div>
-                <span class="tl-date mono">Oct 2024 — May 2025</span>
+                <span class="tl-date mono">Oct 2024 to May 2025</span>
               </div>
               <ul>
-                <li>Delivered technical presentations and training sessions on back-end development with .NET.</li>
-                <li>Mentored team members on coding and problem-solving, and encouraged knowledge sharing across the
-                  team.</li>
+                <li>Taught back-end development with .NET in talks and training sessions.</li>
+                <li>Mentored members on coding and problem-solving.</li>
               </ul>
             </div>
           </article>
@@ -374,7 +391,7 @@
                   <h3>SAP Basis Intern</h3>
                   <p class="tl-org">IT Department, Amer Group</p>
                 </div>
-                <span class="tl-date mono">Jul 2022 — Aug 2022</span>
+                <span class="tl-date mono">Jul 2022 to Aug 2022</span>
               </div>
             </div>
           </article>
@@ -386,33 +403,37 @@
     <section class="section" id="projects" aria-labelledby="proj-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="eyebrow mono"><span>03</span> Projects</p>
+          <p class="eyebrow mono">Projects</p>
           <h2 id="proj-title">Things I've <span class="grad">built</span></h2>
-          <p class="lead">Full-stack .NET &amp; Angular systems first — taken from business requirements to tested, demo-ready products.</p>
+          <p class="lead">Full-stack .NET &amp; Angular systems first, taken from business requirements to tested, demo-ready products.</p>
         </header>
 
         <div class="filters" role="group" aria-label="Filter projects" data-reveal>
-          <button class="filter active" data-filter="all" aria-pressed="true" type="button">All</button>
-          <button class="filter" data-filter="fullstack" aria-pressed="false" type="button">Full-Stack</button>
-          <button class="filter" data-filter="backend" aria-pressed="false" type="button">Back-End</button>
-          <button class="filter" data-filter="ai" aria-pressed="false" type="button">AI</button>
+          <button class="filter active" data-filter="all" aria-pressed="true" type="button"><span>All</span><small class="mono"></small></button>
+          <button class="filter" data-filter="fullstack" aria-pressed="false" type="button"><span>Full-Stack</span><small class="mono"></small></button>
+          <button class="filter" data-filter="backend" aria-pressed="false" type="button"><span>Back-End</span><small class="mono"></small></button>
+          <button class="filter" data-filter="ai" aria-pressed="false" type="button"><span>AI</span><small class="mono"></small></button>
           <span class="filter-glider" aria-hidden="true"></span>
         </div>
 
-        <div class="projects">
-          <article class="project card tilt" data-cat="backend fullstack" data-reveal style="--c1:#fb923c;--c2:#f43f5e">
+        <p class="proj-note">Previews are illustrations, not screenshots.</p>
+
+        <div class="projects" id="project-list">
+          <article class="project wide card tilt" data-cat="backend fullstack" data-reveal style="--c1:#fb923c;--c2:#f43f5e">
             <div class="proj-visual">
-              <span class="proj-badge"><i class="fa-solid fa-vial-circle-check"></i> 600+ tests</span>
-              <i class="fa-solid fa-motorcycle proj-icon" aria-hidden="true"></i>
-              <code class="proj-code">POST /orders/checkout → 201</code>
+              <span class="proj-badge"><i class="fa-solid fa-vial-circle-check"></i> 1,500+ tests</span>
+              <div class="mini mini-order" aria-hidden="true">
+                <ol class="track"><li>Placed</li><li>Accepted</li><li>On the way</li><li>Delivered</li></ol>
+                <div class="race"><span>Courier A <b class="ok mono">200</b></span><span>Courier B <b class="no mono">409</b></span></div>
+              </div>
             </div>
             <div class="proj-body">
               <p class="proj-kind mono">Back-End · Full-Stack</p>
-              <h3>Talabat-like Food Delivery</h3>
-              <p>Enterprise-grade back end: Customer, Delivery &amp; Admin APIs on Clean Architecture + DDD + CQRS
-                (MediatR), an OAuth 2.0 / OIDC identity server, Redis cart caching and an Angular customer app.</p>
-              <div class="chips sm"><span>.NET</span><span>MediatR</span><span>EF Core</span><span>SQL Server</span><span>Redis</span><span>Angular</span></div>
+              <h3><a class="proj-open" href="/work/food-delivery/">Talabat-like Food Delivery</a></h3>
+              <p>Enterprise-grade back end: Customer, Delivery &amp; Admin APIs on Clean Architecture + DDD + CQRS, an OAuth 2.0 / OIDC identity server and an Angular customer app.</p>
+              <div class="chips sm"><span>.NET</span><span>EF Core</span><span>SQL Server</span><span>Angular</span></div>
               <div class="proj-links">
+                <a class="proj-more" href="/work/food-delivery/" tabindex="-1" aria-hidden="true">How it works <i class="fa-solid fa-arrow-right"></i></a>
                 <a href="https://github.com/engakhattab/Talabat_API" target="_blank" rel="noopener"><i
                     class="fa-brands fa-github"></i> API</a>
                 <a href="https://github.com/engakhattab/talabat-frontend" target="_blank" rel="noopener"><i
@@ -424,19 +445,70 @@
           <article class="project card tilt" data-cat="fullstack backend" data-reveal style="--c1:#34d399;--c2:#0ea5e9;--d:.08s">
             <div class="proj-visual">
               <span class="proj-badge"><i class="fa-solid fa-vial-circle-check"></i> 390+ tests</span>
-              <i class="fa-solid fa-people-group proj-icon" aria-hidden="true"></i>
-              <code class="proj-code">[Authorize(Policy = "HrAdmin")]</code>
+              <div class="mini mini-list" aria-hidden="true">
+                <p><i class="fa-solid fa-umbrella-beach"></i><span>Leave request</span></p>
+                <p><i class="sk"></i><b class="tag ok">Approved</b></p>
+                <p><i class="sk short"></i><b class="tag wait">Pending</b></p>
+              </div>
             </div>
             <div class="proj-body">
-              <p class="proj-kind mono">Full-Stack · Independent</p>
-              <h3>HR Management System</h3>
+              <p class="proj-kind mono">Full-Stack · Angular</p>
+              <h3><a class="proj-open" href="/work/hr-system/">HR Management System</a></h3>
               <p>Employees, departments, leave &amp; transport requests, attendance, compensation and audit logs. HR
                 policy turned into enforced rules, with scoped role-based access for Admin, HR, Manager and Employee.
               </p>
               <div class="chips sm"><span>ASP.NET Core 8</span><span>Angular</span><span>SQL Server</span><span>Identity</span><span>xUnit</span></div>
               <div class="proj-links">
+                <a class="proj-more" href="/work/hr-system/" tabindex="-1" aria-hidden="true">How it works <i class="fa-solid fa-arrow-right"></i></a>
                 <a href="https://github.com/engakhattab/DEPI_Angular_project" target="_blank" rel="noopener"><i
                     class="fa-brands fa-github"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project half card tilt" data-cat="fullstack ai" data-reveal style="--c1:#8b5cf6;--c2:#ec4899">
+            <div class="proj-visual">
+              <span class="proj-badge"><i class="fa-solid fa-bullhorn"></i> Invite-only beta</span>
+              <div class="mini mini-post" aria-hidden="true">
+                <p><i class="fa-brands fa-facebook"></i><i class="sk"></i><b class="tag wait">Needs review</b></p>
+                <p><i class="sk"></i></p>
+                <p><i class="sk short"></i><b class="tag ok">Approved by owner</b></p>
+              </div>
+            </div>
+            <div class="proj-body">
+              <p class="proj-kind mono">Full-Stack · AI</p>
+              <h3><a class="proj-open" href="/work/busmora/">BusMora</a></h3>
+              <p>AI marketing SaaS for Arabic-first businesses: it prepares posts, publishes them to Facebook once the owner approves, and never guesses when Facebook does not answer.</p>
+              <div class="chips sm"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span></div>
+              <div class="proj-links">
+                <a class="proj-more" href="/work/busmora/" tabindex="-1" aria-hidden="true">How it works <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://github.com/engakhattab/busmora" target="_blank" rel="noopener"><i
+                    class="fa-brands fa-github"></i> Code</a>
+                <a href="https://www.busmora.com" target="_blank" rel="noopener"><i
+                    class="fa-solid fa-globe"></i> Live site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project half card tilt" data-cat="ai" data-reveal style="--c1:#14b8a6;--c2:#22c55e;--d:.24s">
+            <div class="proj-visual">
+              <span class="proj-badge"><i class="fa-solid fa-trophy"></i> 2nd Place</span>
+              <div class="mini mini-chat" aria-hidden="true">
+                <p class="q"><i class="sk"></i></p>
+                <div class="a"><i class="sk"></i><i class="sk short"></i><span><b class="tag ok">[1]</b><b class="tag ok">[2]</b><em>Sources checked</em></span></div>
+              </div>
+            </div>
+            <div class="proj-body">
+              <p class="proj-kind mono">AI · RAG</p>
+              <h3><a class="proj-open" href="/work/care-for-you/">Care for You</a></h3>
+              <p>Medical RAG assistant with hybrid retrieval, cross-encoder reranking, streaming LLM answers, citation
+                validation and personalized memory in Arabic &amp; English.</p>
+              <div class="chips sm"><span>Python</span><span>FastAPI</span><span>Qdrant</span><span>Supabase</span><span>AWS</span></div>
+              <div class="proj-links">
+                <a class="proj-more" href="/work/care-for-you/" tabindex="-1" aria-hidden="true">How it works <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://github.com/mohamed-hossam1/hackathon-rag" target="_blank" rel="noopener"><i
+                    class="fa-brands fa-github"></i> Code</a>
+
               </div>
             </div>
           </article>
@@ -444,16 +516,19 @@
           <article class="project card tilt" data-cat="backend" data-reveal style="--c1:#64748b;--c2:#ef4444;--d:.16s">
             <div class="proj-visual">
               <span class="proj-badge"><i class="fa-solid fa-earth-africa"></i> Geo-blocking</span>
-              <i class="fa-solid fa-ban proj-icon" aria-hidden="true"></i>
-              <code class="proj-code">403 · country blocked (temp)</code>
+              <div class="mini mini-list" aria-hidden="true">
+                <p><i class="fa-solid fa-earth-africa"></i><span>Blocked countries</span></p>
+                <p><i class="sk"></i><b class="tag no">Permanent</b></p>
+                <p><i class="sk short"></i><b class="tag wait">Temporary</b></p>
+              </div>
             </div>
             <div class="proj-body">
               <p class="proj-kind mono">Back-End · API</p>
-              <h3>IP Blocker API</h3>
-              <p>Web API that blocks requests by country — permanently or for a set time — using IPGeolocation.io
-                behind a service interface, with a background cleanup worker, request logging and unit tests.</p>
+              <h3><a class="proj-open" href="/work/ip-blocker/">IP Blocker API</a></h3>
+              <p>Web API that finds the country behind an IP address and reports whether it is blocked, permanently or for a set time, with a background cleanup worker, attempt logging and unit tests.</p>
               <div class="chips sm"><span>ASP.NET Core</span><span>REST</span><span>Background services</span></div>
               <div class="proj-links">
+                <a class="proj-more" href="/work/ip-blocker/" tabindex="-1" aria-hidden="true">How it works <i class="fa-solid fa-arrow-right"></i></a>
                 <a href="https://github.com/engakhattab/IpBlocker" target="_blank" rel="noopener"><i
                     class="fa-brands fa-github"></i> Code</a>
               </div>
@@ -462,15 +537,17 @@
 
           <article class="project card tilt" data-cat="fullstack backend" data-reveal style="--c1:#facc15;--c2:#10b981">
             <div class="proj-visual">
-              <span class="proj-badge"><i class="fa-solid fa-school"></i> School platform</span>
-              <i class="fa-solid fa-graduation-cap proj-icon" aria-hidden="true"></i>
-              <code class="proj-code">GET /students/42/grades → 200</code>
+              <span class="proj-badge"><i class="fa-solid fa-school"></i> Course platform</span>
+              <div class="mini mini-tiles" aria-hidden="true">
+                <span><i class="fa-solid fa-book-open"></i><i class="sk"></i></span>
+                <span><i class="fa-solid fa-user-graduate"></i><i class="sk"></i></span>
+                <span><i class="fa-solid fa-chalkboard"></i><i class="sk"></i></span>
+              </div>
             </div>
             <div class="proj-body">
               <p class="proj-kind mono">Full-Stack · ASP.NET Core</p>
               <h3>Learning Management System</h3>
-              <p>A platform for running school operations — student registration, attendance tracking, grading and
-                communication between teachers and parents.</p>
+              <p>A course platform with tracks, instructors, sign-in with roles, course enrolment and a page for each trainee’s own courses.</p>
               <div class="chips sm"><span>ASP.NET Core</span><span>EF Core</span><span>SQL Server</span><span>Identity</span><span>Bootstrap</span></div>
               <div class="proj-links">
                 <a href="https://github.com/engakhattab/LMS" target="_blank" rel="noopener"><i
@@ -482,38 +559,18 @@
           <article class="project card tilt" data-cat="backend" data-reveal style="--c1:#0ea5e9;--c2:#0d9488;--d:.08s">
             <div class="proj-visual">
               <span class="proj-badge"><i class="fa-solid fa-key"></i> API-key auth</span>
-              <i class="fa-solid fa-chart-column proj-icon" aria-hidden="true"></i>
-              <code class="proj-code">GET /reports/daily → 200 JSON</code>
+              <div class="mini mini-bars" aria-hidden="true"><i style="--h:38%;--n:0"></i><i style="--h:62%;--n:1"></i><i style="--h:48%;--n:2"></i><i style="--h:80%;--n:3"></i><i style="--h:56%;--n:4"></i><i style="--h:94%;--n:5"></i><i style="--h:70%;--n:6"></i></div>
             </div>
             <div class="proj-body">
               <p class="proj-kind mono">Back-End · API</p>
               <h3>Sales Reporting API</h3>
-              <p>A minimal, framework-free PHP 8 API exposing sales and reporting data through secure endpoints —
-                API-key authentication, request logging, validation and daily reporting.</p>
+              <p>A minimal, framework-free PHP 8 API exposing sales and reporting data through secure endpoints, with API-key authentication, request logging, validation and daily reporting.</p>
               <div class="chips sm"><span>PHP 8</span><span>REST</span><span>PDO</span><span>MySQL</span><span>Postman</span></div>
             </div>
           </article>
-
-          <article class="project card tilt" data-cat="ai" data-reveal style="--c1:#14b8a6;--c2:#22c55e;--d:.24s">
-            <div class="proj-visual">
-              <span class="proj-badge"><i class="fa-solid fa-trophy"></i> 2nd Place</span>
-              <i class="fa-solid fa-heart-pulse proj-icon" aria-hidden="true"></i>
-              <code class="proj-code">POST /chat/stream → 200 · cited ✓</code>
-            </div>
-            <div class="proj-body">
-              <p class="proj-kind mono">AI · RAG · Team</p>
-              <h3>Care for You</h3>
-              <p>Medical RAG assistant with hybrid retrieval, cross-encoder reranking, streaming LLM answers, citation
-                validation and personalized memory in Arabic &amp; English.</p>
-              <div class="chips sm"><span>Python</span><span>FastAPI</span><span>Qdrant</span><span>Supabase</span><span>AWS</span></div>
-              <div class="proj-links">
-                <a href="https://github.com/mohamed-hossam1/hackathon-rag" target="_blank" rel="noopener"><i
-                    class="fa-brands fa-github"></i> Code</a>
-                <a href="#ai"><i class="fa-solid fa-diagram-project"></i> How it works</a>
-              </div>
-            </div>
-          </article>
         </div>
+
+        <p class="proj-count mono" id="proj-count" aria-hidden="true"></p>
 
         <p class="more" data-reveal>
           <a href="https://github.com/engakhattab" target="_blank" rel="noopener" class="link-arrow">More on GitHub
@@ -526,112 +583,94 @@
     <section class="section" id="ai" aria-labelledby="ai-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="eyebrow mono"><span>04</span> AI work · 🥈 2nd place</p>
+          <p class="eyebrow mono">AI work</p>
           <h2 id="ai-title">Bringing <span class="grad">AI</span> into real products</h2>
           <p class="lead">
-            <strong>Care for You — Medical RAG Assistant.</strong></p>
-          <p class="lead">
-            A clinical decision-support assistant that answers medical questions from official guidelines (e.g. WHO)
-            with cited sources — and <strong>abstains</strong> when the evidence is weak. Built with my team at the
-            AI Hackathon (Creativa Innovation Hubs · Orange Digital Center Egypt · Instant Software Solutions),
-            where we took <strong>2nd place</strong> out of 15,000+ applicants. I worked end to end across
-            ingestion, retrieval, generation and the API, and pitched it in the final round.
+            <strong>BusMora</strong> is an AI marketing director for Arabic-first businesses. The owner chats, a
+            director agent plans the work and hands research and writing to specialist agents, and
+            <strong>nothing goes out without approval</strong>.
           </p>
         </header>
 
-        <!-- Animated pipeline -->
-        <ol class="pipeline" data-reveal aria-label="How the RAG pipeline works">
-          <li class="pipe-node" style="--i:0">
-            <span class="pipe-icon"><i class="fa-solid fa-file-import"></i></span>
-            <strong>Ingest</strong>
-            <small>PDF · DOCX · MD · OCR fallback, chunk &amp; dedupe</small>
-          </li>
-          <li class="pipe-node" style="--i:1">
-            <span class="pipe-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
-            <strong>Hybrid search</strong>
-            <small>Qdrant vectors (BGE) + BM25 keywords</small>
-          </li>
-          <li class="pipe-node" style="--i:2">
-            <span class="pipe-icon"><i class="fa-solid fa-code-merge"></i></span>
-            <strong>RRF fusion</strong>
-            <small>Reciprocal Rank Fusion of both lists</small>
-          </li>
-          <li class="pipe-node" style="--i:3">
-            <span class="pipe-icon"><i class="fa-solid fa-ranking-star"></i></span>
-            <strong>Rerank</strong>
-            <small>BGE cross-encoder relevance</small>
-          </li>
-          <li class="pipe-node" style="--i:4">
-            <span class="pipe-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-            <strong>Generate</strong>
-            <small>Groq / OpenRouter LLMs, streamed</small>
-          </li>
-          <li class="pipe-node" style="--i:5">
-            <span class="pipe-icon"><i class="fa-solid fa-shield-halved"></i></span>
-            <strong>Validate</strong>
-            <small>LLM citation check — block unsupported answers</small>
-          </li>
-        </ol>
-
-        <div class="featured-grid">
-          <div class="chat-mock card" data-reveal="left">
-            <div class="chat-top">
-              <span class="dots"><i></i><i></i><i></i></span>
-              <span class="mono">care-for-you · chat</span>
-              <span class="tag-mini">illustrative</span>
+        <div class="demo card" id="demo" data-reveal data-view="brain">
+          <div class="chat-top">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="mono">busmora</span>
+            <span class="tag-mini">illustrative</span>
+          </div>
+          <div class="demo-tabs" role="group" aria-label="Choose an example">
+            <button type="button" data-show="brain" aria-pressed="true"><i class="fa-solid fa-brain" aria-hidden="true"></i><span>Brain</span></button>
+            <button type="button" data-show="roadmap" aria-pressed="false"><i class="fa-solid fa-route" aria-hidden="true"></i><span>Roadmap</span></button>
+            <button type="button" data-show="canvas" aria-pressed="false"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Chat canvas</span></button>
+          </div>
+          <div class="demo-body">
+            <div class="demo-chat" id="demo-chat">
+              <p class="msg user">We open in the evening starting Sunday.</p>
+              <p class="msg bot">That is new to me, so I added it as a suggestion. I will use it once you approve it.</p>
+              <p class="demo-input" aria-hidden="true"><span>Message BusMora</span><i class="fa-solid fa-arrow-up"></i></p>
             </div>
-            <div class="chat-body">
-              <div class="msg user">I have a penicillin allergy. What do the guidelines suggest for strep throat?</div>
-              <div class="mem-note"><i class="fa-solid fa-brain"></i> Detected: <b>penicillin allergy</b> — saved to
-                memory with your consent</div>
-              <div class="msg bot">
-                <span class="bot-text" id="bot-text"
-                  data-text="For patients with a penicillin allergy, the guideline lists non-penicillin alternatives and advises confirming the allergy type with your doctor before choosing one."></span><span
-                  class="caret small" aria-hidden="true"></span>
-                <div class="cites">
-                  <span class="cite">[1] Clinical guideline · p.14</span>
-                  <span class="cite">[2] WHO reference · §3.2</span>
+            <div class="demo-panel">
+              <div class="view brain" data-panel="brain">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 50 20 17M50 50 20 50M50 50 20 83M50 50 80 17M50 50 80 50M50 50 80 83" /></svg>
+                <div class="fact offer"><small>Offering</small><span>Cleaning, whitening, braces</span></div>
+                <div class="fact who"><small>Audience</small><span>Families nearby</span></div>
+                <div class="fact voice"><small>Brand rule</small><span>Friendly Egyptian Arabic</span></div>
+                <div class="hub"><i class="fa-solid fa-brain" aria-hidden="true"></i><span>Sample clinic</span></div>
+                <div class="fact goal"><small>Goal</small><span>Fill the evening hours</span></div>
+                <div class="fact place"><small>Channel</small><span>Facebook Page</span></div>
+                <div class="fact news new"><small>Company fact</small><span>Open evenings from Sunday</span><button type="button" id="demo-approve">Approve</button></div>
+              </div>
+              <div class="view plan" data-panel="roadmap">
+                <p class="plan-top"><b>Fill the evening hours</b><span>1 of 4 done</span></p>
+                <div class="plan-bar" aria-hidden="true"><i></i></div>
+                <ol>
+                  <li class="done"><i class="fa-solid fa-check" aria-hidden="true"></i><span>Confirm the evening schedule</span><b class="tag">Owner</b></li>
+                  <li class="now"><i class="fa-solid fa-pen" aria-hidden="true"></i><span>Write three posts about it</span><b class="tag">Director</b></li>
+                  <li class=""><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Reply to messages within an hour</span><b class="tag">Owner</b></li>
+                  <li class=""><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span>Compare bookings after two weeks</span><b class="tag">Together</b></li>
+                </ol>
+                <p class="plan-note">Evening bookings today: <b>unknown</b></p>
+              </div>
+              <div class="view canvas" data-panel="canvas">
+                <div class="cnode "><i class="fa-solid fa-comment-dots"></i><span><b>Your message</b><small>One post, please</small></span></div>
+                <div class="cnode "><i class="fa-solid fa-wand-magic-sparkles"></i><span><b>Director</b><small>Plans and decides</small></span></div>
+                <div class="crew">
+                  <div class="cnode "><i class="fa-solid fa-brain"></i><span><b>Brain</b><small>Approved facts</small></span></div>
+                  <div class="cnode "><i class="fa-solid fa-magnifying-glass"></i><span><b>Research</b><small>Looks outside</small></span></div>
+                  <div class="cnode "><i class="fa-solid fa-pen-nib"></i><span><b>Content</b><small>Writes the draft</small></span></div>
                 </div>
-              </div>
-              <div class="validator">
-                <span><i class="fa-solid fa-shield-halved"></i> Citation validator</span>
-                <span class="bar"><span class="fill" style="--v:.91"></span></span>
-                <span class="mono score">0.91 ✓</span>
+                <div class="cnode last"><i class="fa-solid fa-file-lines"></i><span><b>Post draft</b><small>Waiting for your approval</small></span></div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="feature-list" data-reveal="right">
-            <article class="feat">
-              <span class="feat-icon"><i class="fa-solid fa-database"></i></span>
-              <div>
-                <h3>Data handling</h3>
-                <p>Ingests PDF, DOCX, DOC, Markdown and TXT with OCR fallback for scanned pages, table extraction,
-                  text cleaning, semantic and recursive chunking and deduplication in a background queue.</p>
-              </div>
-            </article>
-            <article class="feat">
-              <span class="feat-icon"><i class="fa-solid fa-user-doctor"></i></span>
-              <div>
-                <h3>Personalization (Arabic / English)</h3>
-                <p>An LLM detects personal medical facts — conditions, allergies, medications — and, with consent,
-                  saves them as memory to tailor later answers. Supabase auth and per-user chat history.</p>
-              </div>
-            </article>
-            <article class="feat">
-              <span class="feat-icon"><i class="fa-solid fa-chart-line"></i></span>
-              <div>
-                <h3>Evaluation &amp; deployment</h3>
-                <p>Compared retrieval strategies with Precision@3/@5 and LLM-as-a-judge. Deployed to AWS EC2 via GitHub
-                  Actions with S3 document storage.</p>
-              </div>
-            </article>
-            <div class="chips">
-              <span>Python</span><span>FastAPI</span><span>Qdrant</span><span>LLM APIs</span><span>Supabase</span><span>AWS</span>
+        <div class="feat-row" data-reveal>
+          <article class="feat">
+            <span class="feat-icon"><i class="fa-solid fa-brain"></i></span>
+            <div>
+              <h3>A brain with sources</h3>
+              <p>Facts read from the company’s website keep their source page and quote. Weak ones wait for review.</p>
             </div>
-            <a class="btn btn-ghost" href="https://github.com/mohamed-hossam1/hackathon-rag" target="_blank"
-              rel="noopener"><i class="fa-brands fa-github"></i><span>View the repository</span></a>
-          </div>
+          </article>
+          <article class="feat">
+            <span class="feat-icon"><i class="fa-solid fa-route"></i></span>
+            <div>
+              <h3>A roadmap that admits gaps</h3>
+              <p>Every step has an owner and a success measure. A missing number stays “unknown” instead of being invented.</p>
+            </div>
+          </article>
+          <article class="feat">
+            <span class="feat-icon"><i class="fa-solid fa-diagram-project"></i></span>
+            <div>
+              <h3>Work you can watch</h3>
+              <p>The canvas shows each agent and tool as it runs, so the owner sees how an answer was made.</p>
+            </div>
+          </article>
+        </div>
+        <div class="btn-row ai-links">
+          <a class="btn btn-primary" href="/work/busmora/"><span>See how it publishes safely</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn-ghost" href="https://www.busmora.com" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i><span>Live site</span></a>
         </div>
       </div>
     </section>
@@ -640,9 +679,9 @@
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="eyebrow mono"><span>05</span> Skills</p>
+          <p class="eyebrow mono">Skills</p>
           <h2 id="skills-title">My <span class="grad">toolbox</span></h2>
-          <p class="lead">Back-end first, full-stack by default — with AI as a growing edge.</p>
+          <p class="lead">Back-end first, full-stack by default, with AI as a growing edge.</p>
         </header>
       </div>
 
@@ -659,7 +698,7 @@
             <span class="skill-icon" style="--c:#34d399"><i class="fa-solid fa-server"></i></span>
             <span class="core-tag mono">core</span>
             <h3>Back-End · .NET</h3>
-            <div class="chips sm"><span>C#</span><span>ASP.NET Core Web API</span><span>ASP.NET Core MVC</span><span>EF Core</span><span>MediatR</span><span>REST</span><span>OAuth 2.0 / OIDC</span><span>Duende IdentityServer</span><span>ASP.NET Identity</span><span>JWT</span><span>Background services</span><span>Swagger / OpenAPI</span></div>
+            <div class="chips sm"><span>C#</span><span>ASP.NET Core Web API</span><span>ASP.NET Core MVC</span><span>EF Core</span><span>REST</span><span>OAuth 2.0 / OIDC</span><span>Duende IdentityServer</span><span>ASP.NET Identity</span><span>JWT</span><span>Background services</span><span>Swagger / OpenAPI</span></div>
           </article>
           <article class="skill card spot core" data-reveal style="--d:0.06s">
             <span class="skill-icon" style="--c:#dd0031"><i class="fa-brands fa-angular"></i></span>
@@ -676,7 +715,7 @@
           <article class="skill card spot" data-reveal>
             <span class="skill-icon" style="--c:#38bdf8"><i class="fa-solid fa-database"></i></span>
             <h3>Databases</h3>
-            <div class="chips sm"><span>SQL Server</span><span>PostgreSQL (Supabase)</span><span>MySQL</span><span>Redis (caching)</span><span>EF Core migrations</span><span>Qdrant (vector DB)</span></div>
+            <div class="chips sm"><span>SQL Server</span><span>PostgreSQL (Supabase)</span><span>MySQL</span><span>EF Core migrations</span><span>Qdrant (vector DB)</span></div>
           </article>
           <article class="skill card spot" data-reveal style="--d:0.06s">
             <span class="skill-icon" style="--c:#2dd4bf"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
@@ -696,18 +735,18 @@
     <section class="section" id="education" aria-labelledby="edu-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="eyebrow mono"><span>06</span> Education &amp; training</p>
+          <p class="eyebrow mono">Education &amp; training</p>
           <h2 id="edu-title">Always <span class="grad">learning</span></h2>
         </header>
 
         <div class="edu-grid">
           <article class="edu-main card spot" data-reveal="left">
             <span class="edu-cap" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
-            <p class="mono tl-date">Aug 2022 — May 2027 (expected)</p>
+            <p class="mono tl-date">Aug 2022 to May 2027 (expected)</p>
             <h3>B.Sc. in Software Engineering</h3>
             <p class="tl-org">Al-Azhar University, Cairo</p>
             <div class="progress-wrap">
-              <div class="progress-label"><span>Degree progress</span><span class="mono" id="degree-pct">—</span></div>
+              <div class="progress-label"><span>Degree progress</span><span class="mono" id="degree-pct"></span></div>
               <div class="progress"><span class="progress-fill" id="degree-bar"></span></div>
             </div>
             <div class="langs">
@@ -721,22 +760,22 @@
             <li class="cert card" data-reveal="right">
               <span class="cert-logo">DEPI</span>
               <div><h4>Front-End Development with Angular</h4><p>Digital Egypt Pioneers Initiative</p></div>
-              <span class="mono cert-date">Jun — Dec 2025</span>
+              <span class="mono cert-date">Jun to Dec 2025</span>
             </li>
             <li class="cert card" data-reveal="right" style="--d:.05s">
               <span class="cert-logo">DEPI</span>
               <div><h4>Full-Stack .NET Web Development</h4><p>Digital Egypt Pioneers Initiative</p></div>
-              <span class="mono cert-date">Apr — Nov 2024</span>
+              <span class="mono cert-date">Apr to Nov 2024</span>
             </li>
             <li class="cert card" data-reveal="right" style="--d:.1s">
               <span class="cert-logo">ITI</span>
               <div><h4>ASP.NET</h4><p>Information Technology Institute</p></div>
-              <span class="mono cert-date">Jul — Sep 2024</span>
+              <span class="mono cert-date">Jul to Sep 2024</span>
             </li>
             <li class="cert card" data-reveal="right" style="--d:.15s">
               <span class="cert-logo">ALX</span>
-              <div><h4>Software Engineering — Back-End (Python, C)</h4><p>ALX Africa</p></div>
-              <span class="mono cert-date">Nov 2023 — Nov 2024</span>
+              <div><h4>Software Engineering, Back-End (Python, C)</h4><p>ALX Africa</p></div>
+              <span class="mono cert-date">Nov 2023 to Nov 2024</span>
             </li>
             <li class="cert card" data-reveal="right" style="--d:.2s">
               <span class="cert-logo">INV</span>
@@ -763,10 +802,9 @@
       <div class="container">
         <div class="contact-card" data-reveal="zoom">
           <div class="contact-glow" aria-hidden="true"></div>
-          <p class="eyebrow mono"><span>07</span> Contact</p>
+          <p class="eyebrow mono">Contact</p>
           <h2 id="contact-title">Let's build something <span class="grad">intelligent</span>.</h2>
-          <p class="lead">Open to full-stack .NET &amp; Angular roles, back-end positions and internships — AI features
-            welcome. The fastest way to reach me is email.</p>
+          <p class="lead">Open to full-stack .NET &amp; Angular roles, back-end positions and internships. AI features are welcome. The fastest way to reach me is email.</p>
 
           <div class="email-row">
             <a class="email-link" href="mailto:engabdelrahmankhattab@gmail.com">engabdelrahmankhattab@<wbr>gmail.com</a>
@@ -774,6 +812,11 @@
               data-email="engabdelrahmankhattab@gmail.com">
               <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span>
             </button>
+          </div>
+
+          <div class="contact-cta">
+            <a class="btn btn-primary magnetic" href="mailto:engabdelrahmankhattab@gmail.com"><i
+                class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Write me an email</span></a>
           </div>
 
           <div class="contact-links">
@@ -792,11 +835,23 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> AbdElrahman Khattab · Built by hand with HTML, CSS &amp; JS</p>
+      <button class="motion-btn" id="motion-toggle" type="button"><i class="fa-solid fa-pause"
+          aria-hidden="true"></i><span>Pause motion</span></button>
       <a href="#home" class="link-arrow">Back to top <i class="fa-solid fa-arrow-up"></i></a>
     </div>
   </footer>
 
   <button class="to-top" id="to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <dialog class="palette" id="palette" aria-label="Quick menu">
+    <div class="palette-top">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list"
+        aria-autocomplete="list" autocomplete="off" spellcheck="false" />
+      <button class="palette-close mono" id="palette-close" type="button" aria-label="Close">Esc</button>
+    </div>
+    <ul id="palette-list" role="listbox" aria-label="Quick menu"></ul>
+    <p class="palette-empty" id="palette-empty" role="status"></p>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./assets/js/i18n-ar.js" defer></script>

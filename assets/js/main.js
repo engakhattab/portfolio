@@ -9,13 +9,24 @@
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
+  function arUi() { return root.getAttribute('lang') === 'ar' && window.I18N_AR ? window.I18N_AR.ui : null; }
+
   /* ---------- Theme toggle ---------- */
   var themeBtn = $('#theme-toggle');
-  themeBtn.addEventListener('click', function () {
+  function toggleTheme() {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
+    var apply = function () { root.setAttribute('data-theme', next); };
     try { localStorage.setItem('theme', next); } catch (e) { }
-  });
+    if (!document.startViewTransition || reduceMotion || root.classList.contains('motion-off')) { apply(); return; }
+    // The new theme opens as a circle from the toggle button.
+    var b = themeBtn.getBoundingClientRect();
+    root.style.setProperty('--vx', (b.left + b.width / 2) + 'px');
+    root.style.setProperty('--vy', (b.top + b.height / 2) + 'px');
+    root.classList.add('theme-wipe');
+    var clear = function () { root.classList.remove('theme-wipe'); };
+    document.startViewTransition(apply).finished.then(clear, clear);
+  }
+  themeBtn.addEventListener('click', toggleTheme);
 
   /* ---------- Mobile menu ---------- */
   var menuBtn = $('#menu-toggle');
@@ -64,7 +75,7 @@
   }
   renderName(nameEn, false);
 
-  /* ---------- Typed roles ---------- */
+  /* ---------- Rotating roles ---------- */
   var typedEl = $('#typed');
   var rolesEn = [
     'Full-Stack .NET & Angular Developer',
@@ -74,31 +85,25 @@
     'AI-Powered Apps · RAG'
   ];
   var roles = rolesEn;
-  var r = 0, i = roles[0].length, deleting = true;
+  // Whole phrases swap once through the list, then rest on the main title.
+  var roleIdx = 0, roleTimer;
+  function nextRole() {
+    roleIdx = root.classList.contains('motion-off') ? 0 : (roleIdx + 1) % roles.length;
+    typedEl.textContent = roles[roleIdx];
+    typedEl.classList.remove('swap');
+    void typedEl.offsetWidth; // restart animation
+    typedEl.classList.add('swap');
+    if (roleIdx !== 0) roleTimer = setTimeout(nextRole, 2600);
+  }
   function resetRoles(list) {
+    clearTimeout(roleTimer);
     roles = list;
-    r = 0;
-    i = roles[0].length;
-    deleting = true;
-    if (typedEl) typedEl.textContent = roles[0];
+    roleIdx = 0;
+    if (!typedEl) return;
+    typedEl.textContent = roles[0];
+    if (!reduceMotion) roleTimer = setTimeout(nextRole, 3200);
   }
-  if (typedEl && !reduceMotion) {
-    var tick = function () {
-      var word = roles[r];
-      if (deleting) {
-        i--;
-        typedEl.textContent = word.slice(0, i);
-        if (i <= 0) { deleting = false; r = (r + 1) % roles.length; }
-        setTimeout(tick, 35);
-      } else {
-        i++;
-        typedEl.textContent = roles[r].slice(0, i);
-        if (i >= roles[r].length) { deleting = true; setTimeout(tick, 2200); return; }
-        setTimeout(tick, 70);
-      }
-    };
-    setTimeout(tick, 2600);
-  }
+  resetRoles(rolesEn);
 
   /* ---------- Scroll reveal ---------- */
   var revealEls = $$('[data-reveal]');
@@ -147,30 +152,77 @@
     counters.forEach(runCounter);
   }
 
-  /* ---------- Chat mock: type the bot answer when visible ---------- */
-  var chat = $('.chat-mock');
-  var botText = $('#bot-text');
-  var botEn = botText ? botText.getAttribute('data-text') : '';
-  function botFull() {
-    return (root.getAttribute('lang') === 'ar' && window.I18N_AR) ? window.I18N_AR.botText : botEn;
+  /* ---------- BusMora example: the question asked decides which view answers it ---------- */
+  var demo = $('#demo');
+  var demoUser = $('.msg.user', demo);
+  var demoBot = $('.msg.bot', demo);
+  var demoEn = {
+    brain: ['We open in the evening starting Sunday.', 'That is new to me, so I added it as a suggestion. I will use it once you approve it.'],
+    roadmap: ['How do we fill the evening hours?', 'Here is a plan in four steps. I do not know your evening bookings today, so that stays unknown until you add it.'],
+    canvas: ['Write a post about our new evening hours.', 'I checked your approved facts, looked at the market and wrote one draft. It goes out only when you approve it.']
+  };
+  var demoView = 'brain', demoTimers = [], demoApproved = false;
+  function demoText() {
+    var ar = arUi();
+    return (ar ? ar.demo : demoEn)[demoView];
   }
-  if (chat && botText) {
-    var typeAnswer = function () {
-      if (reduceMotion) { botText.textContent = botFull(); chat.classList.add('done'); return; }
-      var k = 0;
-      (function t() {
-        var full = botFull();
-        k += 2;
-        botText.textContent = full.slice(0, k);
-        if (k < full.length) setTimeout(t, 22);
-        else chat.classList.add('done');
-      })();
-    };
-    var chio = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { setTimeout(typeAnswer, 600); chio.disconnect(); }
-    }, { threshold: 0.5 });
-    chio.observe(chat);
+  function fillDemo() {
+    demoTimers.forEach(clearTimeout);
+    demoTimers = [];
+    demoUser.textContent = demoText()[0];
+    demoBot.textContent = demoText()[1];
+    demoBot.classList.remove('typing');
+    $$('.cnode', demo).forEach(function (n) { n.className = n.className.replace(/ (run|done)/g, '') + ' done'; });
+    var ok = $('#demo-approve');
+    if (demoApproved) ok.textContent = arUi() ? arUi().approved : 'Approved';
   }
+  function showDemo(view) {
+    demoView = view;
+    demo.setAttribute('data-view', view);
+    $$('[data-show]', demo).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === view)); });
+    fillDemo();
+    if (reduceMotion || root.classList.contains('motion-off')) return;
+    // The owner's line lands, BusMora thinks while its view works, then it answers.
+    var later = function (fn, ms) { demoTimers.push(setTimeout(fn, ms)); };
+    demo.classList.remove('play');
+    void demo.offsetWidth; // restart animation
+    demo.classList.add('play');
+    demoBot.textContent = '';
+    demoBot.classList.add('typing');
+    var wait = 800;
+    if (view === 'canvas') {
+      var nodes = $$('.cnode', demo);
+      nodes.forEach(function (n) { n.classList.remove('done'); });
+      [[0], [1], [2, 3, 4], [5]].forEach(function (group, k) {
+        later(function () { group.forEach(function (i) { nodes[i].classList.add('run'); }); }, k * 420 + 150);
+        later(function () { group.forEach(function (i) { nodes[i].classList.remove('run'); nodes[i].classList.add('done'); }); }, k * 420 + 570);
+      });
+      wait = 1900;
+    }
+    later(function () {
+      demoBot.classList.remove('typing');
+      demoBot.textContent = demoText()[1];
+    }, wait);
+  }
+  $$('[data-show]', demo).forEach(function (b) {
+    b.addEventListener('click', function () { showDemo(b.getAttribute('data-show')); });
+  });
+  $('#demo-approve').addEventListener('click', function () {
+    demoApproved = true;
+    this.disabled = true;
+    this.parentElement.classList.add('ok-now');
+    this.textContent = arUi() ? arUi().approved : 'Approved';
+  });
+
+  /* ---------- Experience: long entries open on request on phones ---------- */
+  $$('.tl-more').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var ar = arUi();
+      var isOpen = b.parentElement.classList.toggle('open');
+      b.setAttribute('aria-expanded', String(isOpen));
+      $('span', b).textContent = isOpen ? (ar ? ar.showLess : 'Show less') : (ar ? ar.showMore : 'Show more');
+    });
+  });
 
   /* ---------- Terminal: run "dotnet test" when visible ---------- */
   var term = $('#term');
@@ -184,6 +236,67 @@
       tio.observe(term);
     }
   }
+
+  /* ---------- Architecture: pick a layer, or trace a request through all of them ---------- */
+  var archEn = [
+    'You press checkout, and the app sends the delivery address to the API.',
+    'The app got its access token here, after signing in with authorization code + PKCE.',
+    'The Customer API checks the customer policy, then hands the request to one handler.',
+    'CheckoutHandler loads the cart, the customer and the restaurant.',
+    'CheckoutDomainService validates the cart against the restaurant, the address and the local time.',
+    'The order, the cart change and the fulfillment record are saved in one transaction.'
+  ];
+  var arch = $('#arch');
+  var archLayers = $$('.arch-layer', arch);
+  var archDetail = $('#arch-detail');
+  var archStep = -1, archTimer;
+  function selectLayer(n) {
+    var ar = arUi();
+    archStep = n;
+    archLayers.forEach(function (l, k) {
+      l.classList.toggle('on', k === n);
+      l.classList.toggle('passed', k < n);
+      l.setAttribute('aria-pressed', String(k === n));
+    });
+    arch.style.setProperty('--ap', n < 0 ? 0 : n / (archLayers.length - 1));
+    archDetail.textContent = n < 0
+      ? (ar ? ar.archHint : 'Pick a layer, or trace one request from the app to the database.')
+      : (ar ? ar.arch : archEn)[n];
+  }
+  selectLayer(-1);
+  archLayers.forEach(function (l, k) {
+    l.addEventListener('click', function () { clearTimeout(archTimer); selectLayer(k); });
+  });
+  $('#arch-run').addEventListener('click', function () {
+    clearTimeout(archTimer);
+    var n = 0;
+    (function step() {
+      selectLayer(n++);
+      if (n < archLayers.length) archTimer = setTimeout(step, 1000);
+    })();
+  });
+
+  /* ---------- BusMora example plays once when it comes into view ---------- */
+  var dio = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) { showDemo(demoView); dio.disconnect(); }
+  }, { threshold: 0.35 });
+  dio.observe(demo);
+
+  /* ---------- Decorative loops: rest off screen, and can be paused ---------- */
+  var mio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.target.classList.toggle('anim-off', !en.isIntersecting); });
+  });
+  $$('main > section').forEach(function (s) { mio.observe(s); });
+  var motionBtn = $('#motion-toggle');
+  function setMotion(off) {
+    var ar = arUi();
+    root.classList.toggle('motion-off', off);
+    motionBtn.querySelector('i').className = off ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+    motionBtn.querySelector('span').textContent = off ? (ar ? ar.resume : 'Resume motion') : (ar ? ar.pause : 'Pause motion');
+    try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch (e) { }
+  }
+  motionBtn.addEventListener('click', function () { setMotion(!root.classList.contains('motion-off')); });
+  try { if (localStorage.getItem('motion') === 'off') setMotion(true); } catch (e) { }
 
   /* ---------- Degree progress (Aug 2022 → May 2027) ---------- */
   var degStart = new Date(2022, 7, 1).getTime();
@@ -209,7 +322,28 @@
     glider.style.width = btn.offsetWidth + 'px';
     glider.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
   }
+  var projectList = $('#project-list');
+  var projCount = $('#proj-count');
+  // Phone carousel: "2 / 6" under the cards
+  function updateCount() {
+    var box = projectList.getBoundingClientRect();
+    var mid = box.left + box.width / 2;
+    var best = 0, dist = Infinity;
+    var shown = projects.filter(function (p) { return !p.classList.contains('is-hidden'); });
+    shown.forEach(function (p, k) {
+      var b = p.getBoundingClientRect();
+      var d = Math.abs(b.left + b.width / 2 - mid);
+      if (d < dist) { dist = d; best = k; }
+    });
+    projCount.textContent = (best + 1) + ' / ' + shown.length;
+  }
+  projectList.addEventListener('scroll', function () { requestAnimationFrame(updateCount); }, { passive: true });
+  updateCount();
   filters.forEach(function (btn) {
+    var key = btn.getAttribute('data-filter');
+    btn.querySelector('small').textContent = projects.filter(function (p) {
+      return key === 'all' || p.getAttribute('data-cat').split(' ').indexOf(key) !== -1;
+    }).length;
     btn.addEventListener('click', function () {
       filters.forEach(function (b) {
         b.classList.toggle('active', b === btn);
@@ -228,6 +362,9 @@
           p.classList.add('pop', 'is-visible');
         }
       });
+      projectList.classList.toggle('filtered', f !== 'all');
+      projectList.scrollLeft = 0;
+      updateCount();
     });
   });
   var activeFilter = $('.filter.active');
@@ -247,8 +384,8 @@
         card.style.setProperty('--mx', x + 'px');
         card.style.setProperty('--my', y + 'px');
         if (card.classList.contains('tilt')) {
-          var rx = ((y / rect.height) - 0.5) * -8;
-          var ry = ((x / rect.width) - 0.5) * 8;
+          var rx = ((y / rect.height) - 0.5) * -3;
+          var ry = ((x / rect.width) - 0.5) * 3;
           card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-4px)';
         }
       });
@@ -357,6 +494,102 @@
     });
   }
 
+  /* ---------- Quick menu (Ctrl / Cmd + K) ---------- */
+  var palette = $('#palette');
+  var paletteBtn = $('#palette-open');
+  var palInput = $('#palette-input');
+  var palList = $('#palette-list');
+  var palEmpty = $('#palette-empty');
+  var palItems = [], palShown = [], palAt = 0;
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd', paletteBtn).textContent = '⌘ K';
+
+  function buildPalette() {
+    var ar = arUi();
+    var go = function (url) { return function () { window.open(url, '_blank', 'noopener'); }; };
+    palItems = $$('#nav-links a').map(function (a) {
+      return { icon: 'fa-solid fa-hashtag', label: a.textContent.trim(), alt: a.hash.slice(1), run: function () { a.click(); } };
+    });
+    function add(icon, en, arText, run) {
+      palItems.push({ icon: icon, label: ar ? arText : en, alt: en, run: run });
+    }
+    var t = window.I18N_AR;
+    $$('.proj-open').forEach(function (a) {
+      add('fa-solid fa-diagram-project', a.textContent.trim(), a.textContent.trim(), function () { a.click(); });
+    });
+    add('fa-solid fa-file-arrow-down', 'Download CV', t.text['Download CV'], go($('.hero-ctas .btn-ghost').href));
+    add('fa-regular fa-copy', 'Copy email', t.ui.copyEmail, function () { copyBtn.click(); });
+    add('fa-brands fa-github', 'GitHub', 'GitHub', go('https://github.com/engakhattab'));
+    add('fa-brands fa-linkedin-in', 'LinkedIn', 'LinkedIn', go('https://linkedin.com/in/eng-abdelrahman-khattab'));
+    add('fa-solid fa-circle-half-stroke', 'Toggle light and dark theme', t.ui.toggleTheme, toggleTheme);
+    add('fa-solid fa-language', 'عرض الموقع بالعربية', 'View the site in English', function () { langBtn.click(); });
+  }
+  function markOption() {
+    $$('li', palList).forEach(function (li, k) {
+      li.setAttribute('aria-selected', String(k === palAt));
+      if (k === palAt) li.scrollIntoView({ block: 'nearest' });
+    });
+    if (palShown.length) palInput.setAttribute('aria-activedescendant', 'pal-' + palAt);
+    else palInput.removeAttribute('aria-activedescendant');
+  }
+  function runOption(item) {
+    palette.close();
+    item.run();
+  }
+  function renderPalette() {
+    var q = palInput.value.trim().toLowerCase();
+    palShown = palItems.filter(function (it) { return (it.label + ' ' + it.alt).toLowerCase().indexOf(q) !== -1; });
+    palAt = 0;
+    palList.textContent = '';
+    palShown.forEach(function (it, k) {
+      var li = document.createElement('li');
+      li.id = 'pal-' + k;
+      li.setAttribute('role', 'option');
+      var ic = document.createElement('i');
+      ic.className = it.icon;
+      ic.setAttribute('aria-hidden', 'true');
+      li.appendChild(ic);
+      li.appendChild(document.createTextNode(it.label));
+      li.addEventListener('click', function () { runOption(it); });
+      li.addEventListener('pointermove', function () { if (palAt !== k) { palAt = k; markOption(); } });
+      palList.appendChild(li);
+    });
+    palEmpty.hidden = palShown.length > 0;
+    palEmpty.textContent = palShown.length ? '' : (arUi() ? arUi().noResults : 'No results');
+    markOption();
+  }
+  function openPalette() {
+    var ar = arUi();
+    palInput.placeholder = ar ? ar.search : 'Type a section or a command…';
+    palInput.setAttribute('aria-label', palInput.placeholder);
+    palInput.value = '';
+    buildPalette();
+    setMenu(false);
+    palette.showModal();
+    renderPalette();
+    palInput.focus();
+  }
+  paletteBtn.addEventListener('click', openPalette);
+  $('#palette-close').addEventListener('click', function () { palette.close(); });
+  palette.addEventListener('click', function (e) { if (e.target === palette) palette.close(); });
+  palInput.addEventListener('input', renderPalette);
+  palInput.addEventListener('keydown', function (e) {
+    if (e.isComposing) return;
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && palShown.length) {
+      e.preventDefault();
+      palAt = (palAt + (e.key === 'ArrowDown' ? 1 : -1) + palShown.length) % palShown.length;
+      markOption();
+    } else if (e.key === 'Enter' && palShown[palAt]) {
+      e.preventDefault();
+      runOption(palShown[palAt]);
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.code === 'KeyK') {
+      e.preventDefault();
+      if (palette.open) palette.close(); else openPalette();
+    }
+  });
+
   /* ---------- Footer year ---------- */
   function setYear() {
     var yearEl = $('#year');
@@ -369,11 +602,11 @@
   var langBtn = $('#lang-toggle');
   // Elements translated as a whole (they contain inline markup); everything else is translated per text fragment.
   var RICH = 'h2, .eyebrow, .section-head .lead, .hero-sub, .award-pill > span:not(.medal), .tl-card li, .tl-sub, ' +
-    '.feat p, .proj-body > p:not(.proj-kind), .msg.user, .mem-note, .stats li > span:not([data-count]), ' +
+    '.feat p, .proj-body > p:not(.proj-kind), .stats li > span:not([data-count]), ' +
     '.contact .lead, .footer p, .fc-1 > span:not(.fc-icon), .fc-2 > span:not(.fc-icon)';
   // Never translated: tech names, code, animated text handled separately.
   var SKIP = 'script, style, [data-split], #typed, .marquee, .chips, code, .api-pills, .term-body, .fc-3, ' +
-    '.orbit, .logo, .dots, .lang-btn, .bot-text, .email-link';
+    '.orbit, .logo, .dots, .lang-btn, .msg, .email-link';
   var metaDesc = $('meta[name="description"]');
   var enMeta = { title: document.title, description: metaDesc ? metaDesc.getAttribute('content') : '' };
   var savedRich = [];
@@ -425,6 +658,9 @@
     }
     root.setAttribute('lang', isAr ? 'ar' : 'en');
     root.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+    $$('a[href*="/work/"]').forEach(function (a) {
+      a.setAttribute('href', (isAr ? '/ar' : '') + a.getAttribute('href').replace(/^\/ar/, ''));
+    });
     document.title = isAr ? AR.meta.title : enMeta.title;
     if (metaDesc) metaDesc.setAttribute('content', isAr ? AR.meta.description : enMeta.description);
 
@@ -434,13 +670,22 @@
     });
     if (animateName !== false) renderName(isAr ? AR.name : nameEn, isAr);
     resetRoles(isAr ? AR.roles : rolesEn);
-    if (chat && chat.classList.contains('done')) botText.textContent = botFull();
+    fillDemo();
+    $$('.tl-more').forEach(function (b) {
+      var isOpen = b.getAttribute('aria-expanded') === 'true';
+      $('span', b).textContent = isOpen ? (isAr ? AR.ui.showLess : 'Show less') : (isAr ? AR.ui.showMore : 'Show more');
+    });
 
     langBtn.querySelector('.lang-label').textContent = isAr ? 'EN' : 'ع';
     langBtn.setAttribute('lang', isAr ? 'en' : 'ar');
     langBtn.setAttribute('aria-label', isAr ? AR.ui.langBtnLabel : 'عرض الموقع بالعربية');
     setYear();
     moveGlider($('.filter.active'));
+    selectLayer(archStep);
+    setMotion(root.classList.contains('motion-off'));
+    paletteBtn.setAttribute('aria-label', isAr ? AR.ui.quickMenu : 'Open quick menu');
+    projectList.scrollLeft = 0;
+    updateCount();
     try { localStorage.setItem('lang', isAr ? 'ar' : 'en'); } catch (e) { }
   }
 
