@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Written by tools/projects/build.mjs. Edit the text in tools/projects/content, then run it again. -->
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP Blocker API: is this country blocked? | AbdElrahman Khattab</title>
+<meta name="description" content="Follow one request as the API finds a country and checks two block lists.">
+<link rel="canonical" href="https://abdelrahmankhattab.online/work/ip-blocker/">
+<link rel="alternate" hreflang="en" href="https://abdelrahmankhattab.online/work/ip-blocker/">
+<link rel="alternate" hreflang="ar" href="https://abdelrahmankhattab.online/ar/work/ip-blocker/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IP Blocker API: is this country blocked? | AbdElrahman Khattab">
+<meta property="og:description" content="Follow one request as the API finds a country and checks two block lists.">
+<meta property="og:url" content="https://abdelrahmankhattab.online/work/ip-blocker/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://abdelrahmankhattab.online/assets/imgs/personal.jpeg">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  try {
+    localStorage.setItem('lang', 'en');
+    root.setAttribute('data-theme', localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  } catch (e) { }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="icon" type="image/png" href="/assets/imgs/favicon.png">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/project.css">
+</head>
+<body class="work">
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="bg-aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="bg-grid"></div></div>
+<header class="nav" id="nav"><div class="container nav-inner">
+  <a href="/" class="logo" aria-label="Home"><span class="logo-mark">AK</span><span class="logo-text">AbdElrahman<span class="dot">.</span></span></a>
+  <nav class="work-nav" aria-label="Projects"><a href="/work/food-delivery/">Food Delivery Platform</a><a href="/work/busmora/">BusMora</a><a href="/work/care-for-you/">Care for You</a><a href="/work/hr-system/">HR Management System</a><a href="/work/ip-blocker/" aria-current="page">IP Blocker API</a></nav>
+  <div class="nav-actions">
+    <a class="icon-btn lang-btn" href="/ar/work/ip-blocker/" lang="ar" hreflang="ar" aria-label="عرض الصفحة بالعربية"><span class="lang-label">ع</span></a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i></button>
+    <a class="btn btn-sm btn-primary nav-cta" href="/#contact">Let’s talk</a>
+  </div>
+</div></header>
+<main id="main">
+<section class="case-head"><div class="wrap">
+  <div><a class="back" href="/#projects"><svg class="i i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>All projects</a>
+  <h1>IP Blocker API</h1><p class="lead">A small service with one job: find the country behind an IP address, and say whether it is blocked.</p>
+  <p class="actions"><a class="btn btn-primary" href="https://github.com/engakhattab/IpBlocker"><i class="fa-brands fa-github" aria-hidden="true"></i><span>Code</span></a></p></div>
+  <dl class="facts facts-card"><div><dt>Built with</dt><dd>ASP.NET Core, .NET 9</dd></div><div><dt>Storage</dt><dd>In memory, with no database</dd></div><div><dt>Lookup</dt><dd>IPGeolocation.io, behind an interface</dd></div></dl>
+</div></section>
+<section id="country" class="live" aria-labelledby="country-t"><div class="wrap">
+  <div class="live-head"><h2 id="country-t">Is this country blocked?</h2><p class="lead">An app asks whether its visitor comes from a blocked country. Pick what happens and follow the request.</p></div>
+  <div class="console reveal" data-flow>
+  <div class="bar">
+    <div class="modes" role="group" aria-label="What happens?"><i class="thumb" aria-hidden="true"></i><button type="button" data-case="free" aria-pressed="false">Not on any list</button><button type="button" data-case="temporary" aria-pressed="true">Blocked for now</button><button type="button" data-case="down" aria-pressed="false">The lookup service is down</button></div>
+    <p class="clock" aria-hidden="true"><bdi lang="en" dir="ltr" data-clock>0.0</bdi> s<span>Slowed down so you can follow it</span></p>
+    <button class="replay" type="button" data-replay disabled><svg class="i i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>Replay</button>
+  </div>
+    <div class="stage flow" data-stage>
+      <section class="device" data-device data-result="temporary" data-tone="bad">
+        <h3>What the calling app gets</h3>
+        <p class="ph-top"><b>IP Blocker API</b></p>
+        <div class="ph-body">
+          <div class="ph-view" data-view="idle"><ul class="items"><li><span>IP address</span><span>203.0.113.7</span></li></ul></div>
+          <div class="ph-view" data-view="free"><div class="stamp notice ok"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><p>Not blocked</p></div><ul class="items"><li><span>Country</span><span>AQ</span></li><li><span>Blocked</span><span>No</span></li></ul></div><div class="ph-view on" data-view="temporary"><div class="stamp notice stop"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><p>Blocked, temporarily</p></div><ul class="items"><li><span>Country</span><span>AQ</span></li><li><span>Blocked</span><span>Yes</span></li><li><span>Kind</span><span>Temporary</span></li></ul></div><div class="ph-view" data-view="down"><div class="stamp notice stop"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><p>Country unknown: the lookup service is unavailable.</p></div><ul class="items"><li><span>Country</span><span>Unknown</span></li></ul></div>
+        </div>
+        <button class="claim act" type="button" data-action>Check the visitor</button>
+      </section>
+      <i class="wire" data-wire aria-hidden="true"></i>
+      <section class="server" data-server>
+        <div class="entry-row"><span data-entry class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><h3>The check, on the server</h3><p class="req" lang="en" dir="ltr">GET /api/ip/check-block</p></div>
+        <i class="down" data-rail aria-hidden="true"><i></i></i>
+        <ol class="checks"><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>Find the caller’s IP address</span><em>Passed</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>Ask which country it belongs to</span><em>Passed</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>Check the permanent and temporary lists</span><em>Passed</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>Write the attempt to the log</span><em>Passed</em></li></ol>
+        
+      </section>
+      <span class="packet" data-packet aria-hidden="true" lang="en" dir="ltr"></span>
+    </div>
+    <div class="whys"><div class="why-one after" data-why="free" data-say="Not on any list. All checks passed. Not blocked">
+        <div class="log late"><h3>Full answer</h3><p class="http ok"><bdi lang="en">200 OK</bdi></p><pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="Full answer">{ "ipAddress": "203.0.113.7", "countryCode": "AQ",
+  "isBlocked": false, "blockType": "None" }</pre></div>
+        <div><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Controllers/IpController.cs#L55-L72">The endpoint, in C#<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Services/CountryBlockService.cs#L83-L96">The two lists<span class="sr"> (opens GitHub)</span></a></li></ul><p class="why">The attempt is logged either way, so the log shows who was let through too.</p></div>
+      </div><div class="why-one after on" data-why="temporary" data-say="Blocked for now. All checks passed. Blocked, temporarily">
+        <div class="log late"><h3>Full answer</h3><p class="http stop"><bdi lang="en">200 OK</bdi></p><pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="Full answer">{ "ipAddress": "203.0.113.7", "countryCode": "AQ",
+  "isBlocked": true, "blockType": "Temporal" }</pre></div>
+        <div><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Services/CountryBlockService.cs#L83-L96">The two lists<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/IpBlocker.Tests/Services/CountryBlockServiceTests.cs#L169">The expiry test<span class="sr"> (opens GitHub)</span></a></li></ul><p class="why">The answer is still 200: the API reports the status, and the calling app decides what to do. An expired block stops counting at once, without waiting for the cleanup job.</p></div>
+      </div><div class="why-one after" data-why="down" data-say="The lookup service is down. Stopped at: Ask which country it belongs to. Country unknown: the lookup service is unavailable.">
+        <div class="log late"><h3>Full answer</h3><p class="http stop"><bdi lang="en">502 Bad Gateway</bdi></p><pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="Full answer">{ "title": "Geolocation service unavailable", "status": 502,
+  "detail": "The geolocation provider request timed out." }</pre></div>
+        <div><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Services/IpGeolocationService.cs">The lookup, in C#<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Middleware/GlobalExceptionHandlerMiddleware.cs#L37">The error mapping<span class="sr"> (opens GitHub)</span></a></li></ul><p class="why">It does not guess. Without a country there is no verdict, so the caller gets a clear 502 and nothing is logged.</p></div>
+      </div></div>
+    <p class="sr" role="status" data-said></p>
+  </div>
+  <p class="model">A model of the real code with a reserved sample address and Antarctica’s country code. It runs in your browser, with no server involved.</p>
+</div></section>
+<script type="application/json" id="flow-data">{"cases":[{"id":"free","stop":0,"packet":"200"},{"id":"temporary","stop":0,"packet":"200","bad":true},{"id":"down","stop":2,"packet":"502"}],"packet":"GET","words":{"action":"Check the visitor","sent":"Checking…","again":"Run it again"},"states":{"passed":"Passed","stopped":"Stopped here","later":"Not reached","unknown":"Unknown","asking":""}}</script>
+<section class="split" aria-labelledby="decisions-t"><div class="wrap"><div class="split-head reveal"><h2 id="decisions-t">Decisions, and what they cost</h2></div><div class="split-body"><ul class="decisions"><li class="reveal"><h3>Expiry is checked on read</h3><dl><div><dt>Why</dt><dd>A temporary block ends on time. The cleanup job, every 5 minutes, only removes old entries.</dd></div><div><dt>The cost</dt><dd>Every check compares the clock.</dd></div></dl><ul class="links"><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/BackgroundServices/TemporalBlockCleanupService.cs">Check it yourself<span class="sr">: Expiry is checked on read</span><span class="sr"> (opens GitHub)</span></a></li></ul></li><li class="reveal"><h3>Everything stays in memory</h3><dl><div><dt>Why</dt><dd>Nothing to install, and lookups are instant.</dd></div><div><dt>The cost</dt><dd>Blocks and logs are lost on restart, and the log keeps the last 10,000 attempts.</dd></div></dl><ul class="links"><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Stores/BlockedAttemptStore.cs">Check it yourself<span class="sr">: Everything stays in memory</span><span class="sr"> (opens GitHub)</span></a></li></ul></li></ul></div></div></section>
+<section class="onward"><div class="wrap"><a class="on-card reveal" href="/work/food-delivery/"><span class="on-icon"><i class="fa-solid fa-motorcycle" aria-hidden="true"></i></span><span class="on-text"><span class="on-label">Next project</span><span class="on-name">Food Delivery Platform<svg class="i i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="on-lead">A food ordering and delivery platform: one app for customers, one for couriers, and the .NET services behind both.</span></span></a></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><p>© 2026 AbdElrahman Khattab · Built by hand with HTML, CSS & JS</p><a href="/#projects" class="link-arrow">All projects</a></div></footer>
+<script type="module" src="/assets/js/work/page.js"></script>
+<script type="module" src="/assets/js/work/flow.js"></script>
+</body>
+</html>

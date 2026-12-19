@@ -1,0 +1,396 @@
+{
+  "proof": {
+    "repo.api": "https://github.com/engakhattab/Talabat_API",
+    "repo.web": "https://github.com/engakhattab/talabat-frontend",
+    "repo.busmora": "https://github.com/engakhattab/busmora",
+    "repo.care": "https://github.com/mohamed-hossam1/hackathon-rag",
+    "repo.ip": "https://github.com/engakhattab/IpBlocker",
+    "repo.hr": "https://github.com/engakhattab/DEPI_Angular_project",
+    "live.busmora": "https://www.busmora.com",
+    "checkout.transaction": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Application/Ordering/Checkout/CheckoutHandler.cs#L112-L127",
+    "checkout.rollbackTest": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/tests/Talabat.Infrastructure.Tests/Persistence/CheckoutPersistenceTests.cs#L59",
+    "checkout.soldout": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Domain/DomainServices/Checkout/CheckoutDomainService.cs#L55-L90",
+    "checkout.soldoutTest": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/tests/Talabat.Application.Tests/Ordering/Checkout/CheckoutHandlerUnavailableProductsTests.cs#L11",
+    "checkout.expired": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Domain/DomainServices/Checkout/CheckoutDomainService.cs#L30-L33",
+    "checkout.expiredTest": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/tests/Talabat.Application.Tests/Ordering/Checkout/CheckoutHandlerFailureTests.cs#L47",
+    "checkout.webOk": "https://github.com/engakhattab/talabat-frontend/blob/4e45418cdfbe028891b1b53f767b66b1b251f5c4/talabat-web/projects/customer/src/app/features/checkout/checkout.store.ts#L118-L131",
+    "checkout.webSoldout": "https://github.com/engakhattab/talabat-frontend/blob/4e45418cdfbe028891b1b53f767b66b1b251f5c4/talabat-web/projects/customer/src/app/features/checkout/checkout.store.ts#L139-L152",
+    "checkout.webError": "https://github.com/engakhattab/talabat-frontend/blob/4e45418cdfbe028891b1b53f767b66b1b251f5c4/talabat-web/projects/customer/src/app/features/checkout/checkout.store.ts#L164-L168",
+    "checkout.webDropped": "https://github.com/engakhattab/talabat-frontend/blob/4e45418cdfbe028891b1b53f767b66b1b251f5c4/talabat-web/projects/customer/src/app/features/checkout/checkout.store.ts#L154-L162",
+    "checkout.webDroppedTest": "https://github.com/engakhattab/talabat-frontend/blob/4e45418cdfbe028891b1b53f767b66b1b251f5c4/talabat-web/projects/customer/src/app/features/checkout/checkout.store.spec.ts#L245",
+    "api.roadmap": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/ROADMAP.md?plain=1#L45-L57",
+    "race.version": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Infrastructure/Persistence/Configurations/DeliveryConfiguration.cs#L50-L51",
+    "race.conflict": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Infrastructure/Persistence/UnitOfWork.cs#L17-L31",
+    "race.test": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/tests/Talabat.Delivery.API.Tests/AssignmentConcurrencyTests.cs#L75",
+    "race.rule": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Domain/DomainServices/DeliveryManagement/DeliveryAssignmentDomainService.cs#L10-L25",
+    "race.ruleTest": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/tests/Talabat.Application.Tests/Domain/DeliveryAgents/AssignDeliveryHandlerTests.cs#L60",
+    "race.web": "https://github.com/engakhattab/talabat-frontend/blob/4e45418cdfbe028891b1b53f767b66b1b251f5c4/talabat-web/projects/delivery/src/app/features/queue/queue.page.ts#L163-L181",
+    "race.webMessages": "https://github.com/engakhattab/talabat-frontend/blob/4e45418cdfbe028891b1b53f767b66b1b251f5c4/talabat-web/projects/delivery/src/app/features/queue/queue.page.ts#L206-L215",
+    "race.controller": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Delivery.API/Controllers/DeliveriesController.cs#L122-L140",
+    "race.handler": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Application/DeliveryAgents/AssignDelivery/AssignDeliveryAgentHandler.cs#L31-L67",
+    "auth.client": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Identity/IdentityServerConfig.cs#L48-L135",
+    "auth.memory": "https://github.com/engakhattab/talabat-frontend/blob/4e45418cdfbe028891b1b53f767b66b1b251f5c4/talabat-web/projects/core-auth/src/lib/oidc-config.ts#L45-L52",
+    "auth.loopFix": "https://github.com/engakhattab/talabat-frontend/blob/4e45418cdfbe028891b1b53f767b66b1b251f5c4/talabat-web/projects/core-auth/src/lib/oidc-client.adapter.ts#L22-L29",
+    "arch.noDelivery": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/docs/adr/0002-create-delivery-on-restaurant-acceptance.md",
+    "arch.lifecycle": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/docs/adr/0001-order-fulfillment-aggregate.md",
+    "arch.handlers": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Application/DependencyInjection.cs",
+    "cart.expiry": "https://github.com/engakhattab/Talabat_API/blob/5c7791f31f88b8bda11adddfa7a88afcd22ccaca/src/Talabat/Talabat.Domain/Aggregates/Basket/Cart.cs#L45-L50",
+    "publish.confirmed": "https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/src/server/publishing/composio-provider.ts#L134-L144",
+    "publish.gate": "https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/supabase/migrations/20261121130000_post_approval_and_publish.sql#L157-L192",
+    "publish.changed": "https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/supabase/migrations/20261121130000_post_approval_and_publish.sql#L170-L176",
+    "publish.uncertain": "https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/src/server/publishing/composio-provider.ts#L133-L151",
+    "publish.screen": "https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/src/screens/CalendarPage.tsx#L781",
+    "ads.readOnly": "https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/src/features/meta-ads/tools.ts#L3-L15",
+    "quota.reserve": "https://github.com/engakhattab/busmora/blob/a245093c5146ac8d7b71eb9742635e985d7057a7/supabase/migrations/20261126000000_promo_codes_and_heavy_quota.sql#L254-L307",
+    "care.score": "https://github.com/mohamed-hossam1/hackathon-rag/blob/c8bcfbe42843143f8d1c68ad9bdc8c1cd192ee39/src/validation/citation_validator.py#L222-L257",
+    "care.stop": "https://github.com/mohamed-hossam1/hackathon-rag/blob/c8bcfbe42843143f8d1c68ad9bdc8c1cd192ee39/src/services/rag_service.py#L228-L245",
+    "care.limit": "https://github.com/mohamed-hossam1/hackathon-rag/blob/c8bcfbe42843143f8d1c68ad9bdc8c1cd192ee39/src/config.py#L47",
+    "care.search": "https://github.com/mohamed-hossam1/hackathon-rag/blob/c8bcfbe42843143f8d1c68ad9bdc8c1cd192ee39/src/services/rag_service.py#L87-L99",
+    "care.merge": "https://github.com/mohamed-hossam1/hackathon-rag/blob/c8bcfbe42843143f8d1c68ad9bdc8c1cd192ee39/src/services/rag_service.py#L457-L495",
+    "hr.save": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L246-L261",
+    "hr.okTest": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Tests/VacationRequests/VacationRequestServiceBusinessRuleTests.cs#L11",
+    "hr.notice": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L221-L226",
+    "hr.noticeTest": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Tests/VacationRequests/VacationRequestServiceBusinessRuleTests.cs#L147",
+    "hr.balance": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L228-L233",
+    "hr.balanceTest": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Tests/VacationRequests/VacationRequestServiceBusinessRuleTests.cs#L92",
+    "hr.overlap": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L235-L244",
+    "hr.overlapTest": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Tests/VacationRequests/VacationRequestServiceBusinessRuleTests.cs#L33",
+    "hr.calendar": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/BusinessRules/WorkingDayCalendar.cs",
+    "hr.self": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L299-L303",
+    "hr.deduct": "https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L364-L373",
+    "ip.check": "https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Controllers/IpController.cs#L55-L72",
+    "ip.lists": "https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Services/CountryBlockService.cs#L83-L96",
+    "ip.expiryTest": "https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/IpBlocker.Tests/Services/CountryBlockServiceTests.cs#L169",
+    "ip.provider": "https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Services/IpGeolocationService.cs",
+    "ip.errors": "https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Middleware/GlobalExceptionHandlerMiddleware.cs#L37",
+    "ip.cleanup": "https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/BackgroundServices/TemporalBlockCleanupService.cs",
+    "ip.log": "https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Stores/BlockedAttemptStore.cs"
+  },
+  "models": {
+    "race": {
+      "request": "POST /api/agent/deliveries/318/assign",
+      "start": "second",
+      "cases": [
+        {
+          "id": "first",
+          "you": "won",
+          "other": "lost",
+          "json": "{ \"title\": \"Conflict\", \"status\": 409,\n  \"detail\": \"The record has been modified by another process. Please retry.\",\n  \"errorCode\": \"ConcurrencyConflict\" }",
+          "proof": [
+            "race.version",
+            "race.conflict",
+            "race.test",
+            "race.web"
+          ],
+          "rows": [
+            {
+              "who": "other",
+              "version": 1,
+              "act": "reads",
+              "state": "read"
+            },
+            {
+              "who": "you",
+              "version": 1,
+              "act": "reads",
+              "state": "read"
+            },
+            {
+              "who": "you",
+              "version": 2,
+              "act": "saves",
+              "state": "passed"
+            },
+            {
+              "who": "other",
+              "version": 2,
+              "act": "stale",
+              "state": "stopped"
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "you": "lost",
+          "other": "won",
+          "json": "{ \"title\": \"Conflict\", \"status\": 409,\n  \"detail\": \"The record has been modified by another process. Please retry.\",\n  \"errorCode\": \"ConcurrencyConflict\" }",
+          "proof": [
+            "race.version",
+            "race.conflict",
+            "race.test",
+            "race.web"
+          ],
+          "rows": [
+            {
+              "who": "you",
+              "version": 1,
+              "act": "reads",
+              "state": "read"
+            },
+            {
+              "who": "other",
+              "version": 1,
+              "act": "reads",
+              "state": "read"
+            },
+            {
+              "who": "other",
+              "version": 2,
+              "act": "saves",
+              "state": "passed"
+            },
+            {
+              "who": "you",
+              "version": 2,
+              "act": "stale",
+              "state": "stopped"
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "you": "late",
+          "other": "won",
+          "json": "{ \"title\": \"Conflict\", \"status\": 409,\n  \"detail\": \"Delivery is already assigned to an agent.\",\n  \"errorCode\": \"DeliveryAlreadyAssignedException\" }",
+          "proof": [
+            "race.rule",
+            "race.ruleTest",
+            "race.webMessages"
+          ],
+          "rows": [
+            {
+              "who": "other",
+              "version": 1,
+              "act": "reads",
+              "state": "read"
+            },
+            {
+              "who": "other",
+              "version": 2,
+              "act": "saves",
+              "state": "passed"
+            },
+            {
+              "who": "you",
+              "version": 2,
+              "act": "taken",
+              "state": "stopped"
+            },
+            {
+              "who": "you",
+              "version": 2,
+              "act": "never",
+              "state": "later"
+            }
+          ]
+        }
+      ]
+    },
+    "checkout": {
+      "request": "POST /api/me/checkout",
+      "start": "soldout",
+      "cases": [
+        {
+          "id": "ok",
+          "packet": "201",
+          "http": "201 Created",
+          "stop": 0,
+          "json": "{ \"orderId\": 1042, \"status\": \"success\" }",
+          "proof": [
+            "checkout.transaction",
+            "checkout.rollbackTest",
+            "checkout.webOk"
+          ]
+        },
+        {
+          "id": "soldout",
+          "packet": "422",
+          "http": "422 Unprocessable Entity",
+          "stop": 6,
+          "json": "{ \"status\": \"unavailable\",\n  \"unavailableItems\": [\n    { \"productId\": 11, \"productName\": \"Lentil soup\",\n      \"reason\": \"Product is currently unavailable.\" },\n    { \"productId\": 14, \"productName\": \"Rice pudding\",\n      \"reason\": \"Product is currently unavailable.\" } ] }",
+          "proof": [
+            "checkout.soldout",
+            "checkout.soldoutTest",
+            "checkout.webSoldout"
+          ]
+        },
+        {
+          "id": "expired",
+          "packet": "409",
+          "http": "409 Conflict",
+          "stop": 2,
+          "json": "{ \"title\": \"Conflict\", \"status\": 409,\n  \"detail\": \"This cart has expired. Please start a new cart.\",\n  \"errorCode\": \"CartExpired\" }",
+          "proof": [
+            "checkout.expired",
+            "checkout.expiredTest",
+            "checkout.webError"
+          ]
+        },
+        {
+          "id": "dropped",
+          "packet": "",
+          "http": null,
+          "stop": -1,
+          "json": null,
+          "proof": [
+            "checkout.webDropped",
+            "checkout.webDroppedTest",
+            "api.roadmap"
+          ]
+        }
+      ]
+    },
+    "publish": {
+      "request": "claim_post_publish → Composio → Facebook",
+      "start": "timeout",
+      "cases": [
+        {
+          "id": "confirmed",
+          "packet": "OK",
+          "http": "{ kind: 'confirmed', providerPostId: … }",
+          "stop": 0,
+          "proof": [
+            "publish.confirmed",
+            "publish.gate"
+          ]
+        },
+        {
+          "id": "changed",
+          "packet": "held",
+          "http": "{ state: 'held', reason: 'auth_changed' }",
+          "stop": 3,
+          "proof": [
+            "publish.changed"
+          ]
+        },
+        {
+          "id": "timeout",
+          "packet": "?",
+          "http": "{ kind: 'uncertain', code: 'timeout' }",
+          "stop": 6,
+          "proof": [
+            "publish.uncertain",
+            "publish.screen"
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "start": "abc",
+      "passages": [
+        {
+          "id": "a",
+          "verdict": "supports"
+        },
+        {
+          "id": "b",
+          "verdict": "not_supported"
+        },
+        {
+          "id": "c",
+          "verdict": "not_supported"
+        },
+        {
+          "id": "d",
+          "verdict": "contradicts"
+        }
+      ],
+      "proof": [
+        "care.score",
+        "care.stop",
+        "care.limit"
+      ]
+    },
+    "leave": {
+      "request": "POST /api/vacationrequests",
+      "start": "notice",
+      "cases": [
+        {
+          "id": "ok",
+          "packet": "201",
+          "http": "201 Created",
+          "stop": 0,
+          "json": "{ \"status\": \"Pending\", \"workingDayCount\": 5, … }",
+          "proof": [
+            "hr.save",
+            "hr.okTest"
+          ]
+        },
+        {
+          "id": "notice",
+          "packet": "422",
+          "http": "422 Unprocessable Entity",
+          "stop": 4,
+          "json": "{ \"code\": \"BUSINESS_RULE_VIOLATION\",\n  \"message\": \"Vacation requests must be submitted at least three full working days in advance.\" }",
+          "proof": [
+            "hr.notice",
+            "hr.calendar",
+            "hr.noticeTest"
+          ]
+        },
+        {
+          "id": "balance",
+          "packet": "422",
+          "http": "422 Unprocessable Entity",
+          "stop": 5,
+          "json": "{ \"code\": \"BUSINESS_RULE_VIOLATION\",\n  \"message\": \"Requested vacation exceeds the employee's available balance.\" }",
+          "proof": [
+            "hr.balance",
+            "hr.balanceTest"
+          ]
+        },
+        {
+          "id": "overlap",
+          "packet": "422",
+          "http": "422 Unprocessable Entity",
+          "stop": 6,
+          "json": "{ \"code\": \"BUSINESS_RULE_VIOLATION\",\n  \"message\": \"Employee already has a pending or approved vacation request that overlaps the requested dates.\" }",
+          "proof": [
+            "hr.overlap",
+            "hr.overlapTest"
+          ]
+        }
+      ]
+    },
+    "country": {
+      "request": "GET /api/ip/check-block",
+      "start": "temporary",
+      "cases": [
+        {
+          "id": "free",
+          "packet": "200",
+          "http": "200 OK",
+          "stop": 0,
+          "json": "{ \"ipAddress\": \"203.0.113.7\", \"countryCode\": \"AQ\",\n  \"isBlocked\": false, \"blockType\": \"None\" }",
+          "proof": [
+            "ip.check",
+            "ip.lists"
+          ]
+        },
+        {
+          "id": "temporary",
+          "packet": "200",
+          "http": "200 OK",
+          "stop": 0,
+          "bad": true,
+          "json": "{ \"ipAddress\": \"203.0.113.7\", \"countryCode\": \"AQ\",\n  \"isBlocked\": true, \"blockType\": \"Temporal\" }",
+          "proof": [
+            "ip.lists",
+            "ip.expiryTest"
+          ]
+        },
+        {
+          "id": "down",
+          "packet": "502",
+          "http": "502 Bad Gateway",
+          "stop": 2,
+          "json": "{ \"title\": \"Geolocation service unavailable\", \"status\": 502,\n  \"detail\": \"The geolocation provider request timed out.\" }",
+          "proof": [
+            "ip.provider",
+            "ip.errors"
+          ]
+        }
+      ]
+    }
+  }
+}

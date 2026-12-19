@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- Written by tools/projects/build.mjs. Edit the text in tools/projects/content, then run it again. -->
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR Management System: can I take that leave? | AbdElrahman Khattab</title>
+<meta name="description" content="Send a leave request and watch every rule the server checks before it saves.">
+<link rel="canonical" href="https://abdelrahmankhattab.online/work/hr-system/">
+<link rel="alternate" hreflang="en" href="https://abdelrahmankhattab.online/work/hr-system/">
+<link rel="alternate" hreflang="ar" href="https://abdelrahmankhattab.online/ar/work/hr-system/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HR Management System: can I take that leave? | AbdElrahman Khattab">
+<meta property="og:description" content="Send a leave request and watch every rule the server checks before it saves.">
+<meta property="og:url" content="https://abdelrahmankhattab.online/work/hr-system/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://abdelrahmankhattab.online/assets/imgs/personal.jpeg">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  try {
+    localStorage.setItem('lang', 'en');
+    root.setAttribute('data-theme', localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  } catch (e) { }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="icon" type="image/png" href="/assets/imgs/favicon.png">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/project.css">
+</head>
+<body class="work">
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="bg-aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="bg-grid"></div></div>
+<header class="nav" id="nav"><div class="container nav-inner">
+  <a href="/" class="logo" aria-label="Home"><span class="logo-mark">AK</span><span class="logo-text">AbdElrahman<span class="dot">.</span></span></a>
+  <nav class="work-nav" aria-label="Projects"><a href="/work/food-delivery/">Food Delivery Platform</a><a href="/work/busmora/">BusMora</a><a href="/work/care-for-you/">Care for You</a><a href="/work/hr-system/" aria-current="page">HR Management System</a><a href="/work/ip-blocker/">IP Blocker API</a></nav>
+  <div class="nav-actions">
+    <a class="icon-btn lang-btn" href="/ar/work/hr-system/" lang="ar" hreflang="ar" aria-label="عرض الصفحة بالعربية"><span class="lang-label">ع</span></a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i></button>
+    <a class="btn btn-sm btn-primary nav-cta" href="/#contact">Let’s talk</a>
+  </div>
+</div></header>
+<main id="main">
+<section class="case-head"><div class="wrap">
+  <div><a class="back" href="/#projects"><svg class="i i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>All projects</a>
+  <h1>HR Management System</h1><p class="lead">Leave, attendance, trips, documents and pay in one place, with rules the server enforces for every role.</p>
+  <p class="actions"><a class="btn btn-primary" href="https://github.com/engakhattab/DEPI_Angular_project"><i class="fa-brands fa-github" aria-hidden="true"></i><span>Code</span></a></p></div>
+  <dl class="facts facts-card"><div><dt>Built with</dt><dd>ASP.NET Core 8, EF Core, SQL Server, Angular 20</dd></div><div><dt>Roles</dt><dd>Employee, Manager, HR administrator, System administrator</dd></div><div><dt>Tests</dt><dd>390+ automated tests</dd></div></dl>
+</div></section>
+<section id="leave" class="live" aria-labelledby="leave-t"><div class="wrap">
+  <div class="live-head"><h2 id="leave-t">Can I take that leave?</h2><p class="lead">Pick a situation, send the leave request, and follow it through every rule until it is saved or refused.</p></div>
+  <div class="console reveal" data-flow>
+  <div class="bar">
+    <div class="modes" role="group" aria-label="What happens?"><i class="thumb" aria-hidden="true"></i><button type="button" data-case="ok" aria-pressed="false">Everything is fine</button><button type="button" data-case="notice" aria-pressed="true">Too short notice</button><button type="button" data-case="balance" aria-pressed="false">Not enough balance</button><button type="button" data-case="overlap" aria-pressed="false">Dates overlap</button></div>
+    <p class="clock" aria-hidden="true"><bdi lang="en" dir="ltr" data-clock>0.0</bdi> s<span>Slowed down so you can follow it</span></p>
+    <button class="replay" type="button" data-replay disabled><svg class="i i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>Replay</button>
+  </div>
+    <div class="stage flow" data-stage>
+      <section class="device" data-device data-result="notice" data-tone="bad">
+        <h3>What the employee sees</h3>
+        <p class="ph-top"><b>HR System</b></p>
+        <div class="ph-body">
+          <div class="ph-view" data-view="idle"><ul class="items"><li><span>Dates</span><span>10 to 14 May</span></li><li><span>Reason</span><span>Family visit</span></li></ul></div>
+          <div class="ph-view" data-view="ok"><div class="stamp notice ok"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><p>Request sent. Waiting for review.</p></div><ul class="items"><li><span>Dates</span><span>10 to 14 May</span></li><li><span>Working days</span><span>5</span></li><li><span>Balance</span><span>14 days</span></li></ul></div><div class="ph-view on" data-view="notice"><div class="stamp notice stop"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><p>Requests need at least three full working days’ notice.</p></div><ul class="items"><li><span>Dates</span><span>From tomorrow</span></li><li><span>Working days</span><span>5</span></li><li><span>Balance</span><span>14 days</span></li></ul></div><div class="ph-view" data-view="balance"><div class="stamp notice stop"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><p>This is more than your available balance.</p></div><ul class="items"><li><span>Dates</span><span>10 to 14 May</span></li><li><span>Working days</span><span>5</span></li><li><span>Balance</span><span>3 days</span></li></ul></div><div class="ph-view" data-view="overlap"><div class="stamp notice stop"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><p>You already have a request on these dates.</p></div><ul class="items"><li><span>Dates</span><span>10 to 14 May</span></li><li><span>Other request</span><span>12 to 13 May</span></li></ul></div>
+        </div>
+        <button class="claim act" type="button" data-action>Send the request</button>
+      </section>
+      <i class="wire" data-wire aria-hidden="true"></i>
+      <section class="server" data-server>
+        <div class="entry-row"><span data-entry class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><h3>Leave rules, on the server</h3><p class="req" lang="en" dir="ltr">POST /api/vacationrequests</p></div>
+        <i class="down" data-rail aria-hidden="true"><i></i></i>
+        <ol class="checks"><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>It is your own request</span><em>Passed</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>The end date is not before the start</span><em>Passed</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>You are an active employee</span><em>Passed</em></li><li class="stopped" data-check><span class="port stop" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>It starts after 3 full working days</span><em>Stopped here</em></li><li class="later" data-check><span class="port" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>Your balance covers it</span><em>Not reached</em></li><li class="later" data-check><span class="port" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>It overlaps no other request</span><em>Not reached</em></li><li class="later" data-check><span class="port" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>Save it as pending</span><em>Not reached</em></li></ol>
+        
+      </section>
+      <span class="packet" data-packet aria-hidden="true" lang="en" dir="ltr"></span>
+    </div>
+    <div class="whys"><div class="why-one after" data-why="ok" data-say="Everything is fine. All checks passed. Request sent. Waiting for review.">
+        <div class="log late"><h3>Full answer</h3><p class="http ok"><bdi lang="en">201 Created</bdi></p><pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="Full answer">{ "status": "Pending", "workingDayCount": 5, … }</pre></div>
+        <div><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L246-L261">The save, in C#<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Tests/VacationRequests/VacationRequestServiceBusinessRuleTests.cs#L11">The test that proves it<span class="sr"> (opens GitHub)</span></a></li></ul><p class="why">The days stay in the balance until someone approves. Approval takes them out once, and a later rejection puts them back.</p></div>
+      </div><div class="why-one after on" data-why="notice" data-say="Too short notice. Stopped at: It starts after 3 full working days. Requests need at least three full working days’ notice.">
+        <div class="log late"><h3>Full answer</h3><p class="http stop"><bdi lang="en">422 Unprocessable Entity</bdi></p><pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="Full answer">{ "code": "BUSINESS_RULE_VIOLATION",
+  "message": "Vacation requests must be submitted at least three full working days in advance." }</pre></div>
+        <div><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L221-L226">The rule, in C#<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/BusinessRules/WorkingDayCalendar.cs">The working-day calendar<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Tests/VacationRequests/VacationRequestServiceBusinessRuleTests.cs#L147">The test that proves it<span class="sr"> (opens GitHub)</span></a></li></ul><p class="why">Fridays and Saturdays do not count as working days, so a request made on Thursday has less room than it looks.</p></div>
+      </div><div class="why-one after" data-why="balance" data-say="Not enough balance. Stopped at: Your balance covers it. This is more than your available balance.">
+        <div class="log late"><h3>Full answer</h3><p class="http stop"><bdi lang="en">422 Unprocessable Entity</bdi></p><pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="Full answer">{ "code": "BUSINESS_RULE_VIOLATION",
+  "message": "Requested vacation exceeds the employee's available balance." }</pre></div>
+        <div><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L228-L233">The rule, in C#<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Tests/VacationRequests/VacationRequestServiceBusinessRuleTests.cs#L92">The test that proves it<span class="sr"> (opens GitHub)</span></a></li></ul><p class="why">It compares working days with the balance, not calendar days. The balance is checked again at approval, because it may have changed.</p></div>
+      </div><div class="why-one after" data-why="overlap" data-say="Dates overlap. Stopped at: It overlaps no other request. You already have a request on these dates.">
+        <div class="log late"><h3>Full answer</h3><p class="http stop"><bdi lang="en">422 Unprocessable Entity</bdi></p><pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="Full answer">{ "code": "BUSINESS_RULE_VIOLATION",
+  "message": "Employee already has a pending or approved vacation request that overlaps the requested dates." }</pre></div>
+        <div><h3>Check it yourself</h3><ul class="links"><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L235-L244">The rule, in C#<span class="sr"> (opens GitHub)</span></a></li><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Tests/VacationRequests/VacationRequestServiceBusinessRuleTests.cs#L33">The test that proves it<span class="sr"> (opens GitHub)</span></a></li></ul><p class="why">Only pending and approved requests count. A rejected one does not block a new try.</p></div>
+      </div></div>
+    <p class="sr" role="status" data-said></p>
+  </div>
+  <p class="model">A model of the real rules with a sample request. It runs in your browser, with no server involved.</p>
+</div></section>
+<script type="application/json" id="flow-data">{"cases":[{"id":"ok","stop":0,"packet":"201"},{"id":"notice","stop":4,"packet":"422"},{"id":"balance","stop":5,"packet":"422"},{"id":"overlap","stop":6,"packet":"422"}],"packet":"POST","words":{"action":"Send the request","sent":"Sending…","again":"Run it again"},"states":{"passed":"Passed","stopped":"Stopped here","later":"Not reached","unknown":"Unknown","asking":""}}</script>
+<section class="split" aria-labelledby="decisions-t"><div class="wrap"><div class="split-head reveal"><h2 id="decisions-t">Rules the server never skips</h2></div><div class="split-body"><ul class="decisions"><li class="reveal"><h3>Nobody approves their own leave</h3><dl><div><dt>What it does</dt><dd>A reviewer who owns the request is refused, whatever their role is.</dd></div><div><dt>Why it matters</dt><dd>The check is in the service, so no screen can get around it.</dd></div></dl><ul class="links"><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L299-L303">Check it yourself<span class="sr">: Nobody approves their own leave</span><span class="sr"> (opens GitHub)</span></a></li></ul></li><li class="reveal"><h3>The balance moves once</h3><dl><div><dt>What it does</dt><dd>Approval takes the days out. Rejecting an approved request puts them back.</dd></div><div><dt>Why it matters</dt><dd>Approving twice changes nothing, so the balance stays right.</dd></div></dl><ul class="links"><li><a href="https://github.com/engakhattab/DEPI_Angular_project/blob/3f9ca770aa17e4663d2a8b3ef3ce91297f91f3f7/Backend/HR/HR.Infrastructure/VacationRequests/VacationRequestService.cs#L364-L373">Check it yourself<span class="sr">: The balance moves once</span><span class="sr"> (opens GitHub)</span></a></li></ul></li></ul></div></div></section>
+<section class="onward"><div class="wrap"><a class="on-card reveal" href="/work/ip-blocker/"><span class="on-icon"><i class="fa-solid fa-earth-africa" aria-hidden="true"></i></span><span class="on-text"><span class="on-label">Next project</span><span class="on-name">IP Blocker API<svg class="i i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="on-lead">A small service with one job: find the country behind an IP address, and say whether it is blocked.</span></span></a></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><p>© 2026 AbdElrahman Khattab · Built by hand with HTML, CSS & JS</p><a href="/#projects" class="link-arrow">All projects</a></div></footer>
+<script type="module" src="/assets/js/work/page.js"></script>
+<script type="module" src="/assets/js/work/flow.js"></script>
+</body>
+</html>

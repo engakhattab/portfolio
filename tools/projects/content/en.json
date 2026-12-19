@@ -1,0 +1,1053 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "locale": "en_US",
+  "site": {
+    "home": "Home",
+    "projects": "All projects",
+    "menu": "Menu",
+    "theme": "Toggle light and dark theme",
+    "skip": "Skip to content",
+    "other": "ع",
+    "otherLabel": "عرض الصفحة بالعربية",
+    "back": "All projects",
+    "next": "Next project",
+    "talk": "Let’s talk",
+    "made": "Built by hand with HTML, CSS & JS",
+    "me": "AbdElrahman Khattab",
+    "nav": "Projects"
+  },
+  "meta": {
+    "platform": {
+      "title": "Food Delivery Platform: four ways a checkout can end | AbdElrahman Khattab",
+      "description": "Food Delivery Platform is a food ordering platform in .NET and Angular. Place an order, choose what goes wrong, and watch every check on the server."
+    },
+    "busmora": {
+      "title": "BusMora: did that post publish? | AbdElrahman Khattab",
+      "description": "How BusMora, an AI marketing SaaS for Arabic-first businesses, avoids posting twice when Facebook never answers."
+    },
+    "care": {
+      "title": "Care for You: would you answer this? | AbdElrahman Khattab",
+      "description": "Care for You answers medical questions only when its sources back the answer. Try the scoring rule yourself."
+    },
+    "hr": {
+      "title": "HR Management System: can I take that leave? | AbdElrahman Khattab",
+      "description": "Send a leave request and watch every rule the server checks before it saves."
+    },
+    "ip": {
+      "title": "IP Blocker API: is this country blocked? | AbdElrahman Khattab",
+      "description": "Follow one request as the API finds a country and checks two block lists."
+    }
+  },
+  "ui": {
+    "passed": "Passed",
+    "stopped": "Stopped here",
+    "later": "Not reached",
+    "unknown": "Unknown",
+    "saved": "Saved",
+    "proof": "Check it yourself",
+    "newSite": "opens GitHub",
+    "noAnswer": "No answer arrived",
+    "stoppedAt": "Stopped at: ",
+    "allPassed": "All checks passed.",
+    "show": "Show",
+    "json": "Full answer",
+    "sep": ", ",
+    "code": "Code",
+    "live": "Live site",
+    "next": "Next project"
+  },
+  "live": {
+    "intro": "You and another courier both want delivery 318. Claim it, then follow the two requests to the database, where only one can win.",
+    "claim": "Claim the order",
+    "sent": "Request sent",
+    "replay": "Replay",
+    "order": "Delivery 318",
+    "ready": "Ready to claim",
+    "clock": "Slowed down so you can follow it",
+    "seconds": "s",
+    "log": "What happened",
+    "idle": "Claim the order to start.",
+    "stations": [
+      [
+        "Delivery API",
+        "Token and role"
+      ],
+      [
+        "Domain",
+        "Is it free?"
+      ],
+      [
+        "SQL Server",
+        "Same version?"
+      ]
+    ],
+    "assigned": "Courier",
+    "nobody": "Nobody yet",
+    "locked": "Assigned"
+  },
+  "race": {
+    "id": "race",
+    "title": "Two couriers, one order",
+    "pick": "Who gets there first?",
+    "sees": "What both couriers see",
+    "note": "A model of the real code with a sample delivery. It runs in your browser, with no server involved. SQL Server’s real row versions are long binary values; they are shown as 1 and 2 here.",
+    "you": "You",
+    "other": "Other courier",
+    "version": "Version",
+    "again": "Claim it again",
+    "acts": {
+      "reads": "Reads it: free",
+      "saves": "Saves version 1: it matches",
+      "stale": "Saves version 1: it’s now 2",
+      "taken": "Reads it: already assigned",
+      "never": "Saves the claim"
+    },
+    "phones": {
+      "won": {
+        "title": "On the way to the restaurant",
+        "status": "Busy",
+        "code": "200 OK"
+      },
+      "lost": {
+        "title": "We could not claim this delivery. The queue and your Availability are up to date.",
+        "status": "Available",
+        "code": "409 Conflict"
+      },
+      "late": {
+        "title": "Another agent took this delivery. The queue is up to date.",
+        "status": "Available",
+        "code": "409 Conflict"
+      }
+    },
+    "cases": {
+      "first": {
+        "label": "You save first",
+        "why": "Both phones showed the delivery as free. The row version decides, so the second save changes nothing and that courier stays available.",
+        "proof": [
+          "The rule, in C#",
+          "The conflict check",
+          "The test that proves it",
+          "The Angular side"
+        ]
+      },
+      "second": {
+        "label": "They save first",
+        "why": "You read it while it was free, but they saved first. Your save expects version 1, finds 2 and changes nothing. You stay available.",
+        "proof": [
+          "The rule, in C#",
+          "The conflict check",
+          "The test that proves it",
+          "The Angular side"
+        ]
+      },
+      "late": {
+        "label": "You tap a moment late",
+        "why": "It is already theirs when you read it, so the rule stops you before any save. The app can say exactly what happened.",
+        "proof": [
+          "The rule, in C#",
+          "The test that proves it",
+          "The Angular messages"
+        ]
+      }
+    }
+  },
+  "flows": {
+    "checkout": [
+      {
+        "id": "checkout",
+        "title": "Four ways a checkout can end",
+        "pick": "What happens?",
+        "sees": "What the customer sees",
+        "app": "Food Delivery Platform",
+        "note": "A model of the real code with sample data. It runs in your browser, with no server involved.",
+        "steps": [
+          "The cart is still open",
+          "The cart is under an hour old",
+          "There is something in it",
+          "It matches this restaurant",
+          "The restaurant is open",
+          "Every dish is available",
+          "Save the order and close the cart together"
+        ],
+        "cases": {
+          "ok": {
+            "label": "Everything is fine",
+            "screen": {
+              "title": "Order placed",
+              "items": [
+                [
+                  "Koshary",
+                  "EGP 85"
+                ],
+                [
+                  "Lentil soup",
+                  "EGP 45"
+                ],
+                [
+                  "Rice pudding",
+                  "EGP 40"
+                ]
+              ],
+              "total": [
+                "Grand total",
+                "EGP 170"
+              ]
+            },
+            "why": "The order and the closed cart are saved together, or not at all.",
+            "proof": [
+              "The transaction, in C#",
+              "The rollback test",
+              "The Angular side"
+            ]
+          },
+          "soldout": {
+            "label": "Two dishes sold out",
+            "screen": {
+              "title": "Some items are no longer available",
+              "items": [
+                [
+                  "Koshary",
+                  "EGP 85"
+                ],
+                [
+                  "Lentil soup",
+                  "Unavailable",
+                  true
+                ],
+                [
+                  "Rice pudding",
+                  "Unavailable",
+                  true
+                ]
+              ]
+            },
+            "why": "It checks every dish before answering, so you hear about both at once. No order is created and the cart stays open.",
+            "proof": [
+              "The rule, in C#",
+              "The test that proves it",
+              "The Angular side"
+            ]
+          },
+          "expired": {
+            "label": "The cart expired",
+            "screen": {
+              "title": "This cart has expired. Please start a new cart.",
+              "items": [
+                [
+                  "Koshary",
+                  "EGP 85"
+                ],
+                [
+                  "Lentil soup",
+                  "EGP 45"
+                ],
+                [
+                  "Rice pudding",
+                  "EGP 40"
+                ]
+              ]
+            },
+            "why": "Carts last one hour. Still to fix: the real app puts the word “Conflict” above this message, which means nothing to a customer.",
+            "proof": [
+              "The rule, in C#",
+              "The test that proves it",
+              "The Angular side"
+            ]
+          },
+          "dropped": {
+            "label": "The connection drops",
+            "screen": {
+              "title": "We could not confirm your order",
+              "body": "Your connection was interrupted before the server confirmed your order. Check your order history before placing the order again to avoid a duplicate.",
+              "items": [
+                [
+                  "Koshary",
+                  "EGP 85"
+                ],
+                [
+                  "Lentil soup",
+                  "EGP 45"
+                ],
+                [
+                  "Rice pudding",
+                  "EGP 40"
+                ]
+              ]
+            },
+            "why": "The order may or may not exist, so the app says so instead of guessing. Next step: making a repeated request safe is still on the roadmap.",
+            "proof": [
+              "The Angular decision",
+              "The test that proves it",
+              "The open roadmap item"
+            ]
+          }
+        }
+      },
+      {
+        "intro": "Pick what goes wrong, place the order, and follow the request through every check on the server.",
+        "action": "Place the order",
+        "sent": "Sending…",
+        "again": "Run it again",
+        "server": "Checkout, on the server",
+        "idle": [
+          [
+            "Koshary",
+            "EGP 85"
+          ],
+          [
+            "Lentil soup",
+            "EGP 45"
+          ],
+          [
+            "Rice pudding",
+            "EGP 40"
+          ]
+        ]
+      }
+    ],
+    "publish": [
+      {
+        "id": "publish",
+        "title": "Did that post publish?",
+        "pick": "What happens?",
+        "sees": "What the business owner sees",
+        "app": "BusMora",
+        "note": "A model of the real code with a sample post. It runs in your browser, with no server involved. A database constraint backs up the duplicate check.",
+        "steps": [
+          "This version was never sent before",
+          "The owner approved it",
+          "The Facebook connection is unchanged",
+          "Nothing is holding the post",
+          "Record the attempt before sending",
+          "Facebook confirms it"
+        ],
+        "cases": {
+          "confirmed": {
+            "label": "Facebook confirms",
+            "screen": {
+              "badge": "Published",
+              "title": "Published on Facebook",
+              "post": "New evening hours start Sunday. Message us to book.",
+              "action": "View on Facebook"
+            },
+            "why": "It reports “published” only after reading a post ID back from Facebook.",
+            "proof": [
+              "The sender, in TypeScript",
+              "The gate, in SQL"
+            ]
+          },
+          "changed": {
+            "label": "The Page was reconnected",
+            "screen": {
+              "badge": "On hold",
+              "title": "The Facebook connection changed. Approve the send again after reconnecting.",
+              "post": "New evening hours start Sunday. Message us to book."
+            },
+            "why": "The old approval is withdrawn, because it was given for a different connection.",
+            "proof": [
+              "The gate, in SQL"
+            ]
+          },
+          "timeout": {
+            "label": "The reply never comes",
+            "screen": {
+              "badge": "Needs review",
+              "title": "We could not confirm whether Facebook published this post. Check your Page before retrying.",
+              "post": "New evening hours start Sunday. Message us to book.",
+              "action": "I checked, prepare retry"
+            },
+            "why": "Sending again could post twice. So it never retries by itself: a person checks the Page first.",
+            "proof": [
+              "The sender, in TypeScript",
+              "The screen, in React"
+            ]
+          }
+        }
+      },
+      {
+        "intro": "A post goes to Facebook and the connection goes quiet. Sending it again could post it twice. Publish the post and see what it does.",
+        "action": "Publish the post",
+        "sent": "Publishing…",
+        "again": "Run it again",
+        "server": "The publishing gate",
+        "outside": "Facebook",
+        "asking": "Waiting…",
+        "ready": "Approved, ready to send"
+      }
+    ],
+    "leave": [
+      {
+        "id": "leave",
+        "title": "Can I take that leave?",
+        "pick": "What happens?",
+        "sees": "What the employee sees",
+        "app": "HR System",
+        "note": "A model of the real rules with a sample request. It runs in your browser, with no server involved.",
+        "steps": [
+          "It is your own request",
+          "The end date is not before the start",
+          "You are an active employee",
+          "It starts after 3 full working days",
+          "Your balance covers it",
+          "It overlaps no other request",
+          "Save it as pending"
+        ],
+        "cases": {
+          "ok": {
+            "label": "Everything is fine",
+            "screen": {
+              "title": "Request sent. Waiting for review.",
+              "items": [
+                [
+                  "Dates",
+                  "10 to 14 May"
+                ],
+                [
+                  "Working days",
+                  "5"
+                ],
+                [
+                  "Balance",
+                  "14 days"
+                ]
+              ]
+            },
+            "why": "The days stay in the balance until someone approves. Approval takes them out once, and a later rejection puts them back.",
+            "proof": [
+              "The save, in C#",
+              "The test that proves it"
+            ]
+          },
+          "notice": {
+            "label": "Too short notice",
+            "screen": {
+              "title": "Requests need at least three full working days’ notice.",
+              "items": [
+                [
+                  "Dates",
+                  "From tomorrow"
+                ],
+                [
+                  "Working days",
+                  "5"
+                ],
+                [
+                  "Balance",
+                  "14 days"
+                ]
+              ]
+            },
+            "why": "Fridays and Saturdays do not count as working days, so a request made on Thursday has less room than it looks.",
+            "proof": [
+              "The rule, in C#",
+              "The working-day calendar",
+              "The test that proves it"
+            ]
+          },
+          "balance": {
+            "label": "Not enough balance",
+            "screen": {
+              "title": "This is more than your available balance.",
+              "items": [
+                [
+                  "Dates",
+                  "10 to 14 May"
+                ],
+                [
+                  "Working days",
+                  "5"
+                ],
+                [
+                  "Balance",
+                  "3 days"
+                ]
+              ]
+            },
+            "why": "It compares working days with the balance, not calendar days. The balance is checked again at approval, because it may have changed.",
+            "proof": [
+              "The rule, in C#",
+              "The test that proves it"
+            ]
+          },
+          "overlap": {
+            "label": "Dates overlap",
+            "screen": {
+              "title": "You already have a request on these dates.",
+              "items": [
+                [
+                  "Dates",
+                  "10 to 14 May"
+                ],
+                [
+                  "Other request",
+                  "12 to 13 May"
+                ]
+              ]
+            },
+            "why": "Only pending and approved requests count. A rejected one does not block a new try.",
+            "proof": [
+              "The rule, in C#",
+              "The test that proves it"
+            ]
+          }
+        }
+      },
+      {
+        "intro": "Pick a situation, send the leave request, and follow it through every rule until it is saved or refused.",
+        "action": "Send the request",
+        "sent": "Sending…",
+        "again": "Run it again",
+        "server": "Leave rules, on the server",
+        "idle": [
+          [
+            "Dates",
+            "10 to 14 May"
+          ],
+          [
+            "Reason",
+            "Family visit"
+          ]
+        ]
+      }
+    ],
+    "country": [
+      {
+        "id": "country",
+        "title": "Is this country blocked?",
+        "pick": "What happens?",
+        "sees": "What the calling app gets",
+        "app": "IP Blocker API",
+        "note": "A model of the real code with a reserved sample address and Antarctica’s country code. It runs in your browser, with no server involved.",
+        "steps": [
+          "Find the caller’s IP address",
+          "Ask which country it belongs to",
+          "Check the permanent and temporary lists",
+          "Write the attempt to the log"
+        ],
+        "cases": {
+          "free": {
+            "label": "Not on any list",
+            "screen": {
+              "title": "Not blocked",
+              "items": [
+                [
+                  "Country",
+                  "AQ"
+                ],
+                [
+                  "Blocked",
+                  "No"
+                ]
+              ]
+            },
+            "why": "The attempt is logged either way, so the log shows who was let through too.",
+            "proof": [
+              "The endpoint, in C#",
+              "The two lists"
+            ]
+          },
+          "temporary": {
+            "label": "Blocked for now",
+            "screen": {
+              "title": "Blocked, temporarily",
+              "items": [
+                [
+                  "Country",
+                  "AQ"
+                ],
+                [
+                  "Blocked",
+                  "Yes"
+                ],
+                [
+                  "Kind",
+                  "Temporary"
+                ]
+              ]
+            },
+            "why": "The answer is still 200: the API reports the status, and the calling app decides what to do. An expired block stops counting at once, without waiting for the cleanup job.",
+            "proof": [
+              "The two lists",
+              "The expiry test"
+            ]
+          },
+          "down": {
+            "label": "The lookup service is down",
+            "screen": {
+              "title": "Country unknown: the lookup service is unavailable.",
+              "items": [
+                [
+                  "Country",
+                  "Unknown"
+                ]
+              ]
+            },
+            "why": "It does not guess. Without a country there is no verdict, so the caller gets a clear 502 and nothing is logged.",
+            "proof": [
+              "The lookup, in C#",
+              "The error mapping"
+            ]
+          }
+        }
+      },
+      {
+        "intro": "An app asks whether its visitor comes from a blocked country. Pick what happens and follow the request.",
+        "action": "Check the visitor",
+        "sent": "Checking…",
+        "again": "Run it again",
+        "server": "The check, on the server",
+        "idle": [
+          [
+            "IP address",
+            "203.0.113.7"
+          ]
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "id": "evidence",
+    "title": "Would you answer this?",
+    "pick": "Which passages does the answer cite?",
+    "sees": "What the person sees",
+    "app": "Care for You",
+    "view": "Chat",
+    "question": "How long should I wash my hands?",
+    "passages": {
+      "a": {
+        "tab": "Says 40 to 60 seconds",
+        "text": "“Wash your hands with soap for 40 to 60 seconds.”"
+      },
+      "b": {
+        "tab": "Says to use soap",
+        "text": "“Use soap and clean running water.”"
+      },
+      "c": {
+        "tab": "Says to dry your hands",
+        "text": "“Dry your hands with a clean towel.”"
+      },
+      "d": {
+        "tab": "Says 5 seconds is enough",
+        "text": "“A quick 5-second rinse is enough.”"
+      }
+    },
+    "score": "Evidence score",
+    "noscript": "Switching passages needs JavaScript. This is one of the possible results.",
+    "note": "A model of the real scoring rule with sample passages, not medical advice. In the app a language model judges each passage; here those verdicts are set in advance. Claims about doses or treatment count double.",
+    "proof": [
+      "The scoring rule, in Python",
+      "Where it stops",
+      "The 0.40 limit"
+    ],
+    "words": {
+      "answer": "Wash your hands with soap for 40 to 60 seconds.",
+      "refuse": "I couldn’t find sufficient evidence in the uploaded documents to answer this question.",
+      "high": "High confidence",
+      "medium": "Medium confidence",
+      "sources": "Sources cited: ",
+      "sep": ", ",
+      "supports": "Supports",
+      "not_supported": "Gives no time",
+      "contradicts": "Contradicts",
+      "notCited": "Not cited",
+      "yes": "Enough evidence",
+      "no": "Not enough evidence",
+      "yesDo": "Answer",
+      "noDo": "Stopped here",
+      "barYes": "Answered, with sources",
+      "barNo": "No answer given",
+      "needs": "needs 0.40",
+      "cap": "One source alone is capped at 0.95.",
+      "floor": "The score never goes below 0.",
+      "whyOk": "Enough of the cited passages back the claim, so it answers and says how sure it is.",
+      "whyWeak": "Only one of these passages gives a time. Vague sources count against the answer, not for it.",
+      "whyVague": "None of these passages gives a time, so nothing backs the claim.",
+      "whyContra": "One source disagrees. A contradiction costs 1.5 times what a supporting passage earns, so it stops.",
+      "whyNone": "Nothing is cited, so there is nothing to trust."
+    }
+  },
+  "liveEvidence": {
+    "intro": "Choose which passages the answer may cite, then check it. Each passage is judged, the score is added up, and only then does anyone see a reply.",
+    "action": "Check the answer",
+    "sent": "Checking…",
+    "again": "Check it again",
+    "waiting": "Not checked yet",
+    "draft": "Draft answer, not shown yet"
+  },
+  "pages": {
+    "platform": {
+      "name": "Food Delivery Platform",
+      "lead": "A food ordering and delivery platform: one app for customers, one for couriers, and the .NET services behind both.",
+      "facts": [
+        [
+          "Built with",
+          ".NET, SQL Server, Duende IdentityServer, Angular"
+        ],
+        [
+          "Tests",
+          "969 API and 667 Angular, all passing on 11 December 2026"
+        ],
+        [
+          "Status",
+          "Customer and courier apps built. Not deployed yet."
+        ]
+      ],
+      "links": [
+        [
+          "API code",
+          "repo.api"
+        ],
+        [
+          "Angular code",
+          "repo.web"
+        ]
+      ],
+      "layers": {
+        "title": "One tap, top to bottom",
+        "intro": "The courier’s claim passes through six places. Each has one job.",
+        "items": [
+          [
+            "Angular app",
+            "Sends one claim at a time, and turns each error code into a plain message.",
+            "race.web"
+          ],
+          [
+            "Identity server",
+            "Signs the courier in with PKCE and issues a token that lasts 15 minutes.",
+            "auth.client"
+          ],
+          [
+            "Delivery API",
+            "Checks the token and the courier’s role before anything else runs.",
+            "race.controller"
+          ],
+          [
+            "Use case",
+            "Loads the delivery and the courier, and asks the domain to decide.",
+            "race.handler"
+          ],
+          [
+            "Domain",
+            "Holds the rules: the courier is available, and the delivery is free.",
+            "race.rule"
+          ],
+          [
+            "SQL Server",
+            "Compares the row version on save. This is what settles a tie.",
+            "race.conflict"
+          ]
+        ]
+      },
+      "order": {
+        "title": "The life of an order",
+        "intro": "An order moves one way. Couriers see a delivery only after the restaurant accepts, so nobody rides out for an order that gets refused.",
+        "steps": [
+          "Waiting for the restaurant",
+          "Accepted",
+          "Preparing",
+          "Ready for pickup",
+          "Handed over"
+        ],
+        "ends": "It can also end early, as rejected or cancelled.",
+        "proof": [
+          [
+            "The lifecycle decision",
+            "arch.lifecycle"
+          ],
+          [
+            "The delivery decision",
+            "arch.noDelivery"
+          ]
+        ]
+      },
+      "signin": {
+        "title": "The login that looped",
+        "text": "After a successful login, the app also tried to restore an old session in the background. The two raced, the slower one wiped the new session, and the login started again. Now the page that finishes the login does nothing else, and a late result can never replace a fresh session. I reproduced the bug in a test before fixing it.",
+        "proof": [
+          [
+            "The fix",
+            "auth.loopFix"
+          ],
+          [
+            "Where tokens live",
+            "auth.memory"
+          ]
+        ]
+      },
+      "decisions": {
+        "title": "Decisions, and what they cost",
+        "choice": "Why",
+        "cost": "The cost",
+        "items": [
+          [
+            "No mediator library",
+            "Each use case is a plain class you can open and read.",
+            "Every handler is registered by hand.",
+            "arch.handlers"
+          ],
+          [
+            "Carts expire by calculation",
+            "An hour after creation a cart is expired, with no background job to fail.",
+            "Old carts stay in the table until the customer returns.",
+            "cart.expiry"
+          ],
+          [
+            "Deliveries start on acceptance",
+            "The courier queue holds only real work.",
+            "Orders a restaurant ignores need a timeout job, which is not built yet.",
+            "arch.noDelivery"
+          ]
+        ]
+      },
+      "open": {
+        "title": "Not finished",
+        "items": [
+          "Making a repeated checkout request safe",
+          "Timeouts for orders nobody accepts or collects",
+          "Apps for restaurants and admins",
+          "Deployment"
+        ],
+        "proof": [
+          [
+            "The roadmap",
+            "api.roadmap"
+          ]
+        ]
+      },
+      "checkoutLink": "See four ways a checkout can end"
+    },
+    "busmora": {
+      "name": "BusMora",
+      "lead": "An AI marketing director for small Arabic-first businesses. Owners confirm the facts about their business, get marketing work prepared, and approve anything before it goes out.",
+      "facts": [
+        [
+          "Built with",
+          "Next.js, React, TypeScript, Supabase (PostgreSQL)"
+        ],
+        [
+          "Status",
+          "Prototype in invite-only beta. A rewrite has started."
+        ]
+      ],
+      "links": [
+        [
+          "Live site",
+          "live.busmora"
+        ],
+        [
+          "Code",
+          "repo.busmora"
+        ]
+      ],
+      "decisions": {
+        "title": "Two more limits in the code",
+        "choice": "What it does",
+        "cost": "The cost",
+        "items": [
+          [
+            "Ads reports that cannot spend",
+            "The ads feature may call two tools, both read-only. Anything else is refused in code, not by a prompt.",
+            "Owners still change their ads on Facebook.",
+            "ads.readOnly"
+          ],
+          [
+            "Quota reserved before the work",
+            "A heavy task takes its place in the quota before it runs, and gives it back if the task fails.",
+            "Each run needs a record that someone closes, so abandoned ones expire.",
+            "quota.reserve"
+          ]
+        ]
+      },
+      "today": {
+        "title": "What exists today",
+        "groups": [
+          [
+            "Built in the prototype",
+            [
+              "Chat with a team of AI agents",
+              "Business facts imported from a website",
+              "Post drafts and a marketing roadmap",
+              "Facebook publishing and scheduling",
+              "Read-only Meta Ads reports",
+              "Invite codes and usage quotas"
+            ]
+          ],
+          [
+            "Partly there",
+            [
+              "Publishing works for Facebook only",
+              "The marketing analyst agent is not switched on"
+            ]
+          ],
+          [
+            "Planned",
+            [
+              "Instagram and X",
+              "Image generation",
+              "Payments",
+              "Managing ads"
+            ]
+          ]
+        ]
+      }
+    },
+    "care": {
+      "name": "Care for You",
+      "lead": "An assistant that answers medical questions from official guidelines, shows its sources, and stays quiet when they are not good enough.",
+      "facts": [
+        [
+          "Built with",
+          "Python, FastAPI, Qdrant, Supabase, LLM APIs"
+        ],
+        [
+          "Result",
+          "2nd place, AI Hackathon 2026"
+        ]
+      ],
+      "links": [
+        [
+          "Code",
+          "repo.care"
+        ]
+      ],
+      "path": {
+        "title": "From question to answer",
+        "intro": "Most of the work happens before and after the language model, not inside it.",
+        "items": [
+          [
+            "Read",
+            "Guidelines in PDF, Word or text are cleaned and split into passages. Scanned pages go through OCR."
+          ],
+          [
+            "Search two ways",
+            "By meaning, and by exact words. Medical terms often need both."
+          ],
+          [
+            "Merge and re-rank",
+            "The result lists are combined, then a second model puts the best passages first."
+          ],
+          [
+            "Write",
+            "The language model answers from those passages only, and cites each one."
+          ],
+          [
+            "Check",
+            "Every citation is checked against its passage. That gives the score above."
+          ]
+        ],
+        "proof": [
+          [
+            "The searches",
+            "care.search"
+          ],
+          [
+            "The merge",
+            "care.merge"
+          ]
+        ]
+      },
+      "open": {
+        "title": "Known limits",
+        "items": [
+          "While an answer streams, words can appear before the check finishes",
+          "The search model is trained for English, so Arabic questions need better support"
+        ],
+        "proof": []
+      }
+    },
+    "hr": {
+      "name": "HR Management System",
+      "lead": "Leave, attendance, trips, documents and pay in one place, with rules the server enforces for every role.",
+      "facts": [
+        [
+          "Built with",
+          "ASP.NET Core 8, EF Core, SQL Server, Angular 20"
+        ],
+        [
+          "Roles",
+          "Employee, Manager, HR administrator, System administrator"
+        ],
+        [
+          "Tests",
+          "390+ automated tests"
+        ]
+      ],
+      "links": [
+        [
+          "Code",
+          "repo.hr"
+        ]
+      ],
+      "decisions": {
+        "title": "Rules the server never skips",
+        "choice": "What it does",
+        "cost": "Why it matters",
+        "items": [
+          [
+            "Nobody approves their own leave",
+            "A reviewer who owns the request is refused, whatever their role is.",
+            "The check is in the service, so no screen can get around it.",
+            "hr.self"
+          ],
+          [
+            "The balance moves once",
+            "Approval takes the days out. Rejecting an approved request puts them back.",
+            "Approving twice changes nothing, so the balance stays right.",
+            "hr.deduct"
+          ]
+        ]
+      }
+    },
+    "ip": {
+      "name": "IP Blocker API",
+      "lead": "A small service with one job: find the country behind an IP address, and say whether it is blocked.",
+      "facts": [
+        [
+          "Built with",
+          "ASP.NET Core, .NET 9"
+        ],
+        [
+          "Storage",
+          "In memory, with no database"
+        ],
+        [
+          "Lookup",
+          "IPGeolocation.io, behind an interface"
+        ]
+      ],
+      "links": [
+        [
+          "Code",
+          "repo.ip"
+        ]
+      ],
+      "decisions": {
+        "title": "Decisions, and what they cost",
+        "choice": "Why",
+        "cost": "The cost",
+        "items": [
+          [
+            "Expiry is checked on read",
+            "A temporary block ends on time. The cleanup job, every 5 minutes, only removes old entries.",
+            "Every check compares the clock.",
+            "ip.cleanup"
+          ],
+          [
+            "Everything stays in memory",
+            "Nothing to install, and lookups are instant.",
+            "Blocks and logs are lost on restart, and the log keeps the last 10,000 attempts.",
+            "ip.log"
+          ]
+        ]
+      }
+    }
+  },
+  "short": {
+    "platform": "Food Delivery Platform",
+    "busmora": "BusMora",
+    "care": "Care for You",
+    "hr": "HR Management System",
+    "ip": "IP Blocker API"
+  }
+}

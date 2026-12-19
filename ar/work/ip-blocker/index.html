@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Written by tools/projects/build.mjs. Edit the text in tools/projects/content, then run it again. -->
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP Blocker API: هل هذه الدولة محظورة؟ | عبدالرحمن خطاب</title>
+<meta name="description" content="تابع طلبًا واحدًا بينما تحدد الخدمة الدولة وتفحص قائمتي الحظر.">
+<link rel="canonical" href="https://abdelrahmankhattab.online/ar/work/ip-blocker/">
+<link rel="alternate" hreflang="en" href="https://abdelrahmankhattab.online/work/ip-blocker/">
+<link rel="alternate" hreflang="ar" href="https://abdelrahmankhattab.online/ar/work/ip-blocker/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IP Blocker API: هل هذه الدولة محظورة؟ | عبدالرحمن خطاب">
+<meta property="og:description" content="تابع طلبًا واحدًا بينما تحدد الخدمة الدولة وتفحص قائمتي الحظر.">
+<meta property="og:url" content="https://abdelrahmankhattab.online/ar/work/ip-blocker/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://abdelrahmankhattab.online/assets/imgs/personal.jpeg">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  try {
+    localStorage.setItem('lang', 'ar');
+    root.setAttribute('data-theme', localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  } catch (e) { }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="icon" type="image/png" href="/assets/imgs/favicon.png">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/project.css">
+</head>
+<body class="work">
+<a href="#main" class="skip-link">تخطَّ إلى المحتوى</a>
+<div class="bg-aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="bg-grid"></div></div>
+<header class="nav" id="nav"><div class="container nav-inner">
+  <a href="/" class="logo" aria-label="الرئيسية"><span class="logo-mark">AK</span><span class="logo-text">AbdElrahman<span class="dot">.</span></span></a>
+  <nav class="work-nav" aria-label="المشاريع"><a href="/ar/work/food-delivery/">منصة توصيل الطعام</a><a href="/ar/work/busmora/"><bdi lang="en">BusMora</bdi></a><a href="/ar/work/care-for-you/"><bdi lang="en">Care for You</bdi></a><a href="/ar/work/hr-system/">نظام إدارة الموارد البشرية</a><a href="/ar/work/ip-blocker/" aria-current="page"><bdi lang="en">IP Blocker API</bdi></a></nav>
+  <div class="nav-actions">
+    <a class="icon-btn lang-btn" href="/work/ip-blocker/" lang="en" hreflang="en" aria-label="View this page in English"><span class="lang-label">EN</span></a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر الفاتح والداكن"><i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i></button>
+    <a class="btn btn-sm btn-primary nav-cta" href="/#contact">لنتحدث</a>
+  </div>
+</div></header>
+<main id="main">
+<section class="case-head"><div class="wrap">
+  <div><a class="back" href="/#projects"><svg class="i i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>كل المشاريع</a>
+  <h1><bdi lang="en">IP Blocker API</bdi></h1><p class="lead">خدمة صغيرة بمهمة واحدة: تعرف الدولة من عنوان <bdi lang="en">IP</bdi>، وتخبرك هل هي محظورة.</p>
+  <p class="actions"><a class="btn btn-primary" href="https://github.com/engakhattab/IpBlocker"><i class="fa-brands fa-github" aria-hidden="true"></i><span>الكود</span></a></p></div>
+  <dl class="facts facts-card"><div><dt>الأدوات</dt><dd><bdi lang="en">ASP.NET Core, .NET 9</bdi></dd></div><div><dt>التخزين</dt><dd>في الذاكرة دون قاعدة بيانات</dd></div><div><dt>تحديد الدولة</dt><dd><bdi lang="en">IPGeolocation.io</bdi> خلف واجهة برمجية</dd></div></dl>
+</div></section>
+<section id="country" class="live" aria-labelledby="country-t"><div class="wrap">
+  <div class="live-head"><h2 id="country-t">هل هذه الدولة محظورة؟</h2><p class="lead">يسأل تطبيقٌ هل زائره من دولة محظورة. اختر ما يحدث وتابع الطلب.</p></div>
+  <div class="console reveal" data-flow>
+  <div class="bar">
+    <div class="modes" role="group" aria-label="ماذا يحدث؟"><i class="thumb" aria-hidden="true"></i><button type="button" data-case="free" aria-pressed="false">ليست في أي قائمة</button><button type="button" data-case="temporary" aria-pressed="true">محظورة مؤقتًا</button><button type="button" data-case="down" aria-pressed="false">خدمة تحديد الدولة متوقفة</button></div>
+    <p class="clock" aria-hidden="true"><bdi lang="en" dir="ltr" data-clock>0.0</bdi> ث<span>أبطأ من الحقيقة لتتابعها</span></p>
+    <button class="replay" type="button" data-replay disabled><svg class="i i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>إعادة</button>
+  </div>
+    <div class="stage flow" data-stage>
+      <section class="device" data-device data-result="temporary" data-tone="bad">
+        <h3>ما يصل إلى التطبيق السائل</h3>
+        <p class="ph-top"><b><bdi lang="en">IP Blocker API</bdi></b></p>
+        <div class="ph-body">
+          <div class="ph-view" data-view="idle"><ul class="items"><li><span>عنوان <bdi lang="en">IP</bdi></span><span><bdi lang="en">203.0.113.7</bdi></span></li></ul></div>
+          <div class="ph-view" data-view="free"><div class="stamp notice ok"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><p>غير محظورة</p></div><ul class="items"><li><span>الدولة</span><span><bdi lang="en">AQ</bdi></span></li><li><span>محظورة</span><span>لا</span></li></ul></div><div class="ph-view on" data-view="temporary"><div class="stamp notice stop"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><p>محظورة مؤقتًا</p></div><ul class="items"><li><span>الدولة</span><span><bdi lang="en">AQ</bdi></span></li><li><span>محظورة</span><span>نعم</span></li><li><span>النوع</span><span>مؤقت</span></li></ul></div><div class="ph-view" data-view="down"><div class="stamp notice stop"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg><p>الدولة غير معروفة: خدمة تحديد الموقع غير متاحة.</p></div><ul class="items"><li><span>الدولة</span><span>غير معروفة</span></li></ul></div>
+        </div>
+        <button class="claim act" type="button" data-action>افحص الزائر</button>
+      </section>
+      <i class="wire" data-wire aria-hidden="true"></i>
+      <section class="server" data-server>
+        <div class="entry-row"><span data-entry class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><h3>الفحص على الخادم</h3><p class="req" lang="en" dir="ltr">GET /api/ip/check-block</p></div>
+        <i class="down" data-rail aria-hidden="true"><i></i></i>
+        <ol class="checks"><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>معرفة عنوان <bdi lang="en">IP</bdi> للزائر</span><em>تم</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>السؤال عن دولته</span><em>تم</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>فحص القائمتين الدائمة والمؤقتة</span><em>تم</em></li><li class="passed" data-check><span class="port ok" aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.500 0 20 8.500 8.500 20 0 11.500Z"/></svg></span><span>تسجيل المحاولة</span><em>تم</em></li></ol>
+        
+      </section>
+      <span class="packet" data-packet aria-hidden="true" lang="en" dir="ltr"></span>
+    </div>
+    <div class="whys"><div class="why-one after" data-why="free" data-say="ليست في أي قائمة. نجحت كل الخطوات. غير محظورة">
+        <div class="log late"><h3>الرد كاملًا</h3><p class="http ok"><bdi lang="en">200 OK</bdi></p><pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="الرد كاملًا">{ "ipAddress": "203.0.113.7", "countryCode": "AQ",
+  "isBlocked": false, "blockType": "None" }</pre></div>
+        <div><h3>تحقّق بنفسك</h3><ul class="links"><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Controllers/IpController.cs#L55-L72">نقطة الوصول بلغة <bdi lang="en">C#</bdi><span class="sr"> (يفتح GitHub)</span></a></li><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Services/CountryBlockService.cs#L83-L96">القائمتان<span class="sr"> (يفتح GitHub)</span></a></li></ul><p class="why">تُسجَّل المحاولة في الحالتين، فيُظهر السجل من سُمح لهم أيضًا.</p></div>
+      </div><div class="why-one after on" data-why="temporary" data-say="محظورة مؤقتًا. نجحت كل الخطوات. محظورة مؤقتًا">
+        <div class="log late"><h3>الرد كاملًا</h3><p class="http stop"><bdi lang="en">200 OK</bdi></p><pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="الرد كاملًا">{ "ipAddress": "203.0.113.7", "countryCode": "AQ",
+  "isBlocked": true, "blockType": "Temporal" }</pre></div>
+        <div><h3>تحقّق بنفسك</h3><ul class="links"><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Services/CountryBlockService.cs#L83-L96">القائمتان<span class="sr"> (يفتح GitHub)</span></a></li><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/IpBlocker.Tests/Services/CountryBlockServiceTests.cs#L169">اختبار انتهاء المدة<span class="sr"> (يفتح GitHub)</span></a></li></ul><p class="why">يظل الرد 200: تخبر الخدمة بالحالة، والتطبيق السائل يقرر ما يفعله. ويتوقف الحظر المنتهي فورًا دون انتظار مهمة التنظيف.</p></div>
+      </div><div class="why-one after" data-why="down" data-say="خدمة تحديد الدولة متوقفة. توقّف عند: السؤال عن دولته. الدولة غير معروفة: خدمة تحديد الموقع غير متاحة.">
+        <div class="log late"><h3>الرد كاملًا</h3><p class="http stop"><bdi lang="en">502 Bad Gateway</bdi></p><pre lang="en" dir="ltr" tabindex="0" role="region" aria-label="الرد كاملًا">{ "title": "Geolocation service unavailable", "status": 502,
+  "detail": "The geolocation provider request timed out." }</pre></div>
+        <div><h3>تحقّق بنفسك</h3><ul class="links"><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Services/IpGeolocationService.cs">تحديد الدولة بلغة <bdi lang="en">C#</bdi><span class="sr"> (يفتح GitHub)</span></a></li><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Middleware/GlobalExceptionHandlerMiddleware.cs#L37">تحويل الأخطاء<span class="sr"> (يفتح GitHub)</span></a></li></ul><p class="why">لا تخمّن الخدمة. دون دولة لا يوجد حكم، فيصل ردّ 502 واضح ولا يُسجَّل شيء.</p></div>
+      </div></div>
+    <p class="sr" role="status" data-said></p>
+  </div>
+  <p class="model">نموذج للكود الحقيقي بعنوان تجريبي محجوز ورمز القارة القطبية الجنوبية، يعمل في متصفحك دون أي خادم.</p>
+</div></section>
+<script type="application/json" id="flow-data">{"cases":[{"id":"free","stop":0,"packet":"200"},{"id":"temporary","stop":0,"packet":"200","bad":true},{"id":"down","stop":2,"packet":"502"}],"packet":"GET","words":{"action":"افحص الزائر","sent":"جارٍ الفحص…","again":"شغّله مرة أخرى"},"states":{"passed":"تم","stopped":"توقّف هنا","later":"لم يصل إليها","unknown":"غير معروف","asking":""}}</script>
+<section class="split" aria-labelledby="decisions-t"><div class="wrap"><div class="split-head reveal"><h2 id="decisions-t">قرارات وما كلّفته</h2></div><div class="split-body"><ul class="decisions"><li class="reveal"><h3>فحص المدة عند القراءة</h3><dl><div><dt>السبب</dt><dd>ينتهي الحظر المؤقت في موعده. ومهمة التنظيف كل 5 دقائق تحذف السجلات القديمة فقط.</dd></div><div><dt>التكلفة</dt><dd>يقارن كل فحص بالساعة.</dd></div></dl><ul class="links"><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/BackgroundServices/TemporalBlockCleanupService.cs">تحقّق بنفسك<span class="sr">: فحص المدة عند القراءة</span><span class="sr"> (يفتح GitHub)</span></a></li></ul></li><li class="reveal"><h3>كل شيء في الذاكرة</h3><dl><div><dt>السبب</dt><dd>لا شيء تثبّته، والبحث فوري.</dd></div><div><dt>التكلفة</dt><dd>تضيع القوائم والسجلات عند إعادة التشغيل، ويحتفظ السجل بآخر 10,000 محاولة.</dd></div></dl><ul class="links"><li><a href="https://github.com/engakhattab/IpBlocker/blob/c0dfe4d36d63bcaf74425d6769c82e1d8f36330c/Stores/BlockedAttemptStore.cs">تحقّق بنفسك<span class="sr">: كل شيء في الذاكرة</span><span class="sr"> (يفتح GitHub)</span></a></li></ul></li></ul></div></div></section>
+<section class="onward"><div class="wrap"><a class="on-card reveal" href="/ar/work/food-delivery/"><span class="on-icon"><i class="fa-solid fa-motorcycle" aria-hidden="true"></i></span><span class="on-text"><span class="on-label">المشروع التالي</span><span class="on-name">منصة توصيل الطعام<svg class="i i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="on-lead">منصة لطلب الطعام وتوصيله: تطبيق للعملاء، وآخر للمندوبين، وخدمات <bdi lang="en">.NET</bdi> التي تشغّلهما.</span></span></a></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><p>© 2026 عبدالرحمن خطاب · صُمّم يدوياً بـ HTML و CSS و JS</p><a href="/#projects" class="link-arrow">كل المشاريع</a></div></footer>
+<script type="module" src="/assets/js/work/page.js"></script>
+<script type="module" src="/assets/js/work/flow.js"></script>
+</body>
+</html>
